@@ -1,0 +1,16 @@
+.root {
+    -fx-background-color: #2c1e14; /* Castanho escuro tipo couro */
+}
+.label {
+    -fx-text-fill: #d4af37; /* Dourado */
+}
+.text-area {
+    -fx-control-inner-background: #fdf5e6; /* Papel pergaminho */
+    -fx-font-family: "Serif";
+    -fx-font-size: 13px;
+}
+.button {
+    -fx-background-color: #5d4037;
+    -fx-text-fill: white;
+    -fx-border-color: #d4af37;
+}
