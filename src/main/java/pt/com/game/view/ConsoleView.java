@@ -49,4 +49,8 @@ public class ConsoleView {
     public void displaySuccess(String success) {
         System.out.println("[SUCCESS] " + success);
     }
+
+    public void displayBattleLog(String result) {
+        System.out.println(result);
+    }
 }
