@@ -14,9 +14,6 @@ import javafx.stage.Stage;
  */
 public class Launcher extends Application {
 
-    public static void main(String[] args) {
-        launch(args); // inicia a janela de seleção
-    }
 
     @Override
     public void start(Stage primaryStage) {

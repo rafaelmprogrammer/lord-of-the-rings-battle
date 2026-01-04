@@ -13,9 +13,8 @@ public class Hobbit extends Hero {
     @Override
     public int calculateAttackPower(Fightable opponent) {
         // Base attack power from Hero (rolls two dice 0–100)
-        int power = super.calculateAttackPower(opponent);
 
         // Penalty contra Troll já está tratado em Hero
-        return power;
+        return super.calculateAttackPower(opponent);
     }
 }

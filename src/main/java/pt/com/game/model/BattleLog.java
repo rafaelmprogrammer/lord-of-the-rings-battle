@@ -16,8 +16,4 @@ public class BattleLog {
     public String getFullLog() {
         return String.join("\n", entries);
     }
-
-    public void clear() {
-        entries.clear();
-    }
 }
