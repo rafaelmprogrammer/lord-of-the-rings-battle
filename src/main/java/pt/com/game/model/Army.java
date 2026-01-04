@@ -5,7 +5,6 @@ import pt.com.game.exception.ArmyEmptyException;
 import pt.com.game.exception.InvalidCharacterStatsException;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -59,14 +58,6 @@ public class Army {
             throw new ArmyEmptyException("Cannot get character from empty army");
         }
         return members.get(index); // IndexOutOfBoundsException é lançado automaticamente se inválido
-    }
-
-    /**
-     * Returns an unmodifiable view of the army members.
-     * Useful for displaying without allowing external modification.
-     */
-    public List<Fightable> getMembersSafe() {
-        return Collections.unmodifiableList(members);
     }
 
     /**

@@ -3,7 +3,6 @@ package pt.com.game.model;
 import lombok.Getter;
 import lombok.Setter;
 import pt.com.game.exception.InvalidCharacterStatsException;
-import pt.com.game.util.Dice;
 
 /**
  * Base abstract class for all characters in the game.
@@ -80,10 +79,4 @@ public abstract class Character implements Fightable {
         );
     }
 
-    /**
-     * Rolls initiative (1–20).
-     */
-    public int rollInitiative() {
-        return Dice.roll(20);
-    }
 }

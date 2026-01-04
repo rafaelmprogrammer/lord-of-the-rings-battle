@@ -127,7 +127,7 @@ class CharacterTest {
         heroes.addCharacter(new Elf("Legolas", 10, 0));
         beasts.addCharacter(new Orc("Orc", 10, 0));
 
-        Battle battle = new Battle(heroes, beasts);
+        new Battle(heroes, beasts);
 
         heroes.getCharacter(0).takeDamage(20);
         heroes.cleanDead();

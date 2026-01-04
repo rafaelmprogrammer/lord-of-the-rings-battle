@@ -53,9 +53,7 @@ public class GraphicView extends Application {
         scrollPane.setPrefHeight(400);
 
         // Auto-scroll: sempre rola para baixo quando adiciona texto
-        logFlow.getChildren().addListener((javafx.collections.ListChangeListener<javafx.scene.Node>) (c) -> {
-            scrollPane.setVvalue(1.0);
-        });
+        logFlow.getChildren().addListener((javafx.collections.ListChangeListener<javafx.scene.Node>) (c) -> scrollPane.setVvalue(1.0));
 
         root.setCenter(scrollPane);
 
@@ -94,9 +92,7 @@ public class GraphicView extends Application {
 
                 for (int i = 0; i < lines.length; i++) {
                     final String line = lines[i];
-                    KeyFrame frame = new KeyFrame(Duration.millis(LINE_DELAY * i), event -> {
-                        processLineWithStyles(line);
-                    });
+                    KeyFrame frame = new KeyFrame(Duration.millis(LINE_DELAY * i), event -> processLineWithStyles(line));
                     timeline.getKeyFrames().add(frame);
                 }
 
