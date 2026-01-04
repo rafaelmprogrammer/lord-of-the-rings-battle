@@ -1,8 +1,13 @@
 package pt.com.game.model;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for Army class.
+ * Validates adding, retrieving, and cleaning characters.
+ */
 class ArmyTest {
 
     @Test
@@ -14,24 +19,24 @@ class ArmyTest {
         army.addCharacter(elf);
         army.addCharacter(human);
 
-        assertEquals(2, army.getSize());
-        assertEquals(elf, army.getCharacter(0), "O primeiro adicionado deve estar no índice 0");
+        assertEquals(2, army.getSize(), "Army should contain 2 members after adding.");
+        assertEquals(elf, army.getCharacter(0), "First added character should be at index 0.");
+        assertEquals(human, army.getCharacter(1), "Second added character should be at index 1.");
     }
 
     @Test
     void testGetCharacterOutOfBounds() {
         Army army = new Army();
-        // Testar se o sistema lida com pedidos de índices inexistentes sem crashar
-        assertNull(army.getCharacter(99), "Deve retornar null para índices fora do limite");
-        assertNull(army.getCharacter(-1), "Deve retornar null para índices negativos");
+        assertNull(army.getCharacter(99), "Should return null for out-of-bounds index.");
+        assertNull(army.getCharacter(-1), "Should return null for negative index.");
     }
 
     @Test
     void testRemoveDeadComplex() {
         Army army = new Army();
-        Human h1 = new Human("H1", 0, 0); // Morto
-        Human h2 = new Human("H2", 50, 0); // Vivo
-        Human h3 = new Human("H3", 0, 0); // Morto
+        Human h1 = new Human("H1", 0, 0); // Dead
+        Human h2 = new Human("H2", 50, 0); // Alive
+        Human h3 = new Human("H3", 0, 0); // Dead
 
         army.addCharacter(h1);
         army.addCharacter(h2);
@@ -39,7 +44,25 @@ class ArmyTest {
 
         army.cleanDead();
 
-        assertEquals(1, army.getSize(), "Apenas os vivos devem permanecer");
-        assertEquals("H2", army.getCharacter(0).getName(), "O sobrevivente deve deslizar para a posição 0");
+        assertEquals(1, army.getSize(), "Only alive characters should remain.");
+        assertEquals("H2", army.getCharacter(0).getName(), "Survivor should slide to index 0.");
+    }
+
+    @Test
+    void testHaveSurvivors() {
+        Army army = new Army();
+        assertFalse(army.haveSurvivors(), "Empty army should report no survivors.");
+
+        army.addCharacter(new Human("Boromir", 100, 20));
+        assertTrue(army.haveSurvivors(), "Army with alive members should report survivors.");
+    }
+
+    @Test
+    void testIsEmpty() {
+        Army army = new Army();
+        assertTrue(army.isEmpty(), "New army should be empty.");
+
+        army.addCharacter(new Elf("Legolas", 100, 10));
+        assertFalse(army.isEmpty(), "Army with members should not be empty.");
     }
 }

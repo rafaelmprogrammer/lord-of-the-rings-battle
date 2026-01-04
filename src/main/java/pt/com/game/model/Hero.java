@@ -2,25 +2,36 @@ package pt.com.game.model;
 
 import lombok.Getter;
 import lombok.Setter;
+import pt.com.game.util.Dice;
 
-import java.util.Random;
-
+/**
+ * Abstract base class for all Hero characters.
+ * Heroes roll two dice (0–100) and take the highest value as attack power.
+ */
 @Getter
 @Setter
 public abstract class Hero extends Character {
-    private static final Random random = new Random();
+
+    // Constant to avoid magic number
+    private static final int HERO_DICE_MAX = 100;
 
     public Hero(String name, int life, int armour) {
         super(name, life, armour);
     }
 
     @Override
-    public int calculateAttackPower(Character opponent) {
-        // Lançamento de dois dados entre 0 e 100
-        int dice1 = random.nextInt(101);
-        int dice2 = random.nextInt(101);
+    public int calculateAttackPower(Fightable opponent) {
+        // Roll two dice between 0 and HERO_DICE_MAX
+        int power = Dice.rollTwoAndTakeMax(HERO_DICE_MAX);
 
-        // Escolhe o valor maior
-        return Math.max(dice1, dice2);
+        // Apply special rules depending on subclass
+        if (this instanceof Elf && opponent instanceof Orc) {
+            power += ELF_BONUS;
+        }
+        if (this instanceof Hobbit && opponent instanceof Troll) {
+            power += HOBBIT_PENALTY; // penalty is negative
+        }
+
+        return power;
     }
 }

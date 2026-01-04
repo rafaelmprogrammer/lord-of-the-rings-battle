@@ -1,5 +1,9 @@
 package pt.com.game.model;
 
+/**
+ * Hobbit hero class.
+ * Hobbits suffer -5 attack power when fighting Trolls (fear penalty).
+ */
 public class Hobbit extends Hero {
 
     public Hobbit(String name, int life, int armour) {
@@ -7,16 +11,11 @@ public class Hobbit extends Hero {
     }
 
     @Override
-    public int calculateAttackPower(Character opponent) {
+    public int calculateAttackPower(Fightable opponent) {
+        // Base attack power from Hero (rolls two dice 0–100)
         int power = super.calculateAttackPower(opponent);
 
-        // Regra Especial: Medo de Trolls
-        if (opponent instanceof Troll) {
-            power -= 5;
-            if (power < 0) power = 0; // Garante que o ataque não é negativo
-            System.out.println(getName() + " treme de medo perante o Troll! Perde 5 de ataque.");
-        }
-
+        // Penalty contra Troll já está tratado em Hero
         return power;
     }
 }

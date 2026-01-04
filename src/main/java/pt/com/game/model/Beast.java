@@ -2,21 +2,35 @@ package pt.com.game.model;
 
 import lombok.Getter;
 import lombok.Setter;
+import pt.com.game.util.Dice;
 
-import java.util.Random;
-
+/**
+ * Abstract base class for all Beast characters.
+ * Beasts roll a single die (0–90) for attack power.
+ */
 @Getter
 @Setter
 public abstract class Beast extends Character {
-    private static final Random random = new Random();
+
+    // Constant to avoid magic number
+    private static final int BEAST_DICE_MAX = 90;
 
     public Beast(String name, int life, int armour) {
         super(name, life, armour);
     }
 
     @Override
-    public int calculateAttackPower(Character opponent) {
-        // Lançamento de um único dado entre 0 e 90
-        return random.nextInt(91);
+    public int calculateAttackPower(Fightable opponent) {
+        // Roll one die between 0 and BEAST_DICE_MAX
+        return Dice.roll(BEAST_DICE_MAX);
+    }
+
+    /**
+     * Default: Beasts do not reduce opponent armour.
+     * Orcs override this to apply reduction.
+     */
+    @Override
+    public boolean reducesOpponentArmour() {
+        return false;
     }
 }

@@ -1,43 +1,85 @@
 package pt.com.game.model;
 
 import lombok.Getter;
+import pt.com.game.exception.ArmyEmptyException;
+import pt.com.game.exception.InvalidCharacterStatsException;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
+/**
+ * Army class.
+ * Represents a collection of fightable entities (heroes or beasts).
+ * Provides methods to manage members and check battle status.
+ */
 @Getter
 public class Army {
-    private final List<Character> members;
+    private final List<Fightable> members;
 
     public Army() {
         this.members = new ArrayList<>();
     }
 
-    // Adiciona uma personagem ao exército
-    public void addCharacter(Character p) {
-        members.add(p);
+    /**
+     * Adds a character to the army.
+     * @param character the character to add
+     */
+    public void addCharacter(Fightable character) {
+        if (character == null) {
+            throw new InvalidCharacterStatsException("Cannot add null character to army");
+        }
+        members.add(character);
     }
 
-    // Remove as personagens que têm vida = 0
-    // O ArrayList faz automaticamente o "deslocamento" dos elementos
+    /**
+     * Removes all dead characters (life <= 0).
+     * The ArrayList automatically shifts remaining elements.
+     */
     public void cleanDead() {
         members.removeIf(p -> !p.isAlive());
     }
 
-    // Retorna o tamanho atual do exército
+    /**
+     * Returns the current size of the army.
+     */
     public int getSize() {
         return members.size();
     }
 
-    // Obtém a personagem numa posição específica (para os duelos 1vs1)
-    public Character getCharacter(int index) {
-        if (index >= 0 && index < members.size()) {
-            return members.get(index);
+    /**
+     * Gets the character at a specific index (for 1vs1 duels).
+     * @param index position in the list
+     * @return fightable at index
+     * @throws ArmyEmptyException if army is empty
+     * @throws IndexOutOfBoundsException if index is invalid
+     */
+    public Fightable getCharacter(int index) {
+        if (members.isEmpty()) {
+            throw new ArmyEmptyException("Cannot get character from empty army");
         }
-        return null;
+        return members.get(index); // IndexOutOfBoundsException é lançado automaticamente se inválido
     }
 
-    // Verifica se o exército ainda tem alguém vivo
+    /**
+     * Returns an unmodifiable view of the army members.
+     * Useful for displaying without allowing external modification.
+     */
+    public List<Fightable> getMembersSafe() {
+        return Collections.unmodifiableList(members);
+    }
+
+    /**
+     * Checks if the army still has at least one survivor.
+     */
     public boolean haveSurvivors() {
-        // Verifica se existe pelo menos um membro na lista que esteja vivo
-        return members.stream().anyMatch(Character::isAlive);    }
+        return members.stream().anyMatch(Fightable::isAlive);
+    }
+
+    /**
+     * Checks if the army is empty (no members).
+     */
+    public boolean isEmpty() {
+        return members.isEmpty();
+    }
 }

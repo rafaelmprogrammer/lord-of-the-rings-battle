@@ -1,66 +1,89 @@
-
-
 package pt.com.game.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import pt.com.game.exception.InvalidCharacterStatsException;
+import pt.com.game.util.Dice;
 
+/**
+ * Base abstract class for all characters in the game.
+ * Implements core attributes and combat logic.
+ */
 @Getter
 @Setter
-@AllArgsConstructor
-public abstract class Character {
+public abstract class Character implements Fightable {
     private String name;
     private int life;
     private int armour;
 
-    public abstract int calculateAttackPower(Character opponent);
+    // Constants to avoid magic numbers
+    protected static final int ELF_BONUS = 10;
+    protected static final int HOBBIT_PENALTY = -5;
+    protected static final double ORC_ARMOUR_REDUCTION = 0.1;
 
-    // Método para o Orc (ou outros) dizerem se têm bónus de perfuração
+    public Character(String name, int life, int armour) {
+        if (life < 0 || armour < 0) {
+            throw new InvalidCharacterStatsException("Life and armour must be non-negative");
+        }
+        this.name = name;
+        this.life = life;
+        this.armour = armour;
+    }
+
+    /**
+     * Each subclass defines how attack power is calculated.
+     */
+    @Override
+    public abstract int calculateAttackPower(Fightable opponent);
+
+    /**
+     * Default: characters do not reduce opponent armour.
+     * Orcs override this to apply reduction.
+     */
     public boolean reducesOpponentArmour() {
         return false;
     }
 
-    public void getDamage(int damage) {
+    /**
+     * Apply damage to this character.
+     */
+    @Override
+    public void takeDamage(int damage) {
         if (damage > 0) {
             this.life -= damage;
             if (this.life < 0) this.life = 0;
         }
     }
 
+    @Override
     public boolean isAlive() {
         return this.life > 0;
     }
 
-    public void attack(Character opponent) {
+    /**
+     * Executes an attack against an opponent and returns a log string.
+     */
+    @Override
+    public String attack(Fightable opponent) {
         int power = this.calculateAttackPower(opponent);
-
-        // Agora o oponente calcula a sua defesa baseada nas propriedades do atacante
-        int armourEffective = opponent.getArmourValueAgainst(this);
-
-        int damage = Math.max(0, power - armourEffective);
-        opponent.getDamage(damage);
-
-        System.out.println(this.getName() + " strikes with power " + power +
-                " against " + opponent.getName() + " (Armour: " + armourEffective +
-                "). Damage: " + damage);
-
-        /*return String.format("%s strikes with power %d against %d the armnor. Damage: %d. (%s stays with %d HP)\n",
-                this.name, power, armourEffective, damage, opponent.getName(), opponent.getLife());*/
-    }
-
-    public int getArmourValueAgainst(Character attacker) {
-        int effective = this.armour;
-        // Se o atacante tiver a propriedade de reduzir armadura, aplicamos o bónus
-        if (attacker.reducesOpponentArmour()) {
-            effective -= (int) (effective * 0.1);
+        int armourEffective = opponent.getArmour();
+        if (this.reducesOpponentArmour()) {
+            armourEffective -= (int) (armourEffective * ORC_ARMOUR_REDUCTION);
         }
-        return effective;
+        int damage = Math.max(0, power - armourEffective);
+
+        opponent.takeDamage(damage);
+
+        return String.format(
+                "%s strikes with power %d against %d armour. Damage: %d. (%s stays with %d HP)%n",
+                this.name, power, armourEffective, damage, opponent.getName(), opponent.getLife()
+        );
     }
 
-
-    /*Método para rolar iniciativa, ou seja, que através de um número aleatório entre 1 e 10 se decida quem ataca primeiro
+    /**
+     * Rolls initiative (1–20).
+     */
     public int rollInitiative() {
-        return (int) (Math.random() * 10) + 1;
-    }*/
+        return Dice.roll(20);
+    }
 }

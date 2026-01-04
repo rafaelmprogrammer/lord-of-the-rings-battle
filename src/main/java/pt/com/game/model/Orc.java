@@ -1,11 +1,10 @@
 package pt.com.game.model;
 
-import lombok.Getter;
-import lombok.Setter;
-import pt.com.game.model.Beast;
-
-@Getter
-@Setter
+/**
+ * Orc beast class.
+ * Orcs roll a single die (0–90) for attack power
+ * and reduce opponent's armour by 10% during combat.
+ */
 public class Orc extends Beast {
 
     public Orc(String name, int life, int armour) {
@@ -13,14 +12,8 @@ public class Orc extends Beast {
     }
 
     @Override
-    public int calculateAttackPower(Character opponent) {
-        // O Orc usa a lógica base de ataque das Bestas (ex: rolar dado 0-90)
-        return super.calculateAttackPower(opponent);
-    }
-
-    @Override
     public boolean reducesOpponentArmour() {
-        // Esta "flag" ativa a redução de 10% na armadura do oponente no Character.java
+        // This flag activates the 10% armour reduction in Character.attack()
         return true;
     }
 }

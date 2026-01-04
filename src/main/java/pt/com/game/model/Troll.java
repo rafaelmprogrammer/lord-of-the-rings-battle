@@ -1,19 +1,15 @@
 package pt.com.game.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
+/**
+ * Troll beast class.
+ * Trolls have no special attack rules and use the base Beast logic.
+ */
 public class Troll extends Beast {
 
     public Troll(String name, int life, int armour) {
         super(name, life, armour);
     }
 
-    @Override
-    public int calculateAttackPower(Character opponent) {
-        // Não tem regras especiais, apenas retorna a lógica da classe pai (Besta)
-        return super.calculateAttackPower(opponent);
-    }
+    // No need to override calculateAttackPower since it is identical to Beast.
+    // We inherit the base Beast logic directly.
 }

@@ -1,100 +1,117 @@
 package pt.com.game.model;
 
 import lombok.Getter;
+import pt.com.game.exception.BattleException;
+import pt.com.game.util.Dice;
 
+/**
+ * Battle class.
+ * Executes the combat between two armies (heroes vs beasts).
+ * Handles initiative, shifts, duels, and declares the winner.
+ */
 @Getter
 public class Battle {
     private final Army heroes;
     private final Army beasts;
     private int shift;
+    private Boolean heroesAttackFirst = null; // initiative decided once at start
+    private final BattleLog log = new BattleLog();
 
     public Battle(Army heroes, Army beasts) {
+        if (heroes == null || beasts == null || heroes.isEmpty() || beasts.isEmpty()) {
+            throw new BattleException("Cannot start battle: both armies must be initialized and non-empty!");
+        }
         this.heroes = heroes;
         this.beasts = beasts;
         this.shift = 1;
     }
 
-    /*public String playTurn (Character hero, Character beast){
-        StringBuilder turnLog = new StringBuilder();
-
-        //Lançamento de dados de iniciativa
-        int heroInitiative = hero.rollInitiative();
-        int beastInitiative = beast.rollInitiative();
-
-        turnLog.append(String.format("Iniciativa: %s (%d) vs %s (%d)\\n",
-                hero.getName(), heroInitiative, beast.getName(), beastInitiative));
-
-        //Determinar quem ataca primeiro
-        if (heroInitiative >= beastInitiative) {
-            turnLog.append(hero.getName()).append(" attacks first.\\n");
-            hero.attack(beast);
-            //Se a besta ainda estiver viva, contra-ataca
-            if (beast.isAlive()) {
-                beast.attack(hero);
-            } else {
-                turnLog.append(beast.getName()).append(" was defeated and cannot fight back!\\n");
-            }
-        } else {
-            turnLog.append(beast.getName()).append(" attacks first.\\n");
-            beast.attack(hero);
-            //Se o herói ainda estiver vivo, contra-ataca
-            if (hero.isAlive()) {
-                hero.attack(beast);
-            } else {
-                turnLog.append(hero.getName()).append(" was defeated and cannot fight back!\\n");
-            }
-        }
-
-        return turnLog.toString();
-    }*/
-
-    public void executeCompleteBattle() {
-        System.out.println("--- THE FIGHT HAS BEGUN! ---");
+    /**
+     * Executes the entire battle until one army is defeated.
+     * @return the result of the battle
+     */
+    public BattleResult executeCompleteBattle() {
+        log.addEntry("--- THE FIGHT HAS BEGUN! ---");
 
         while (heroes.haveSurvivors() && beasts.haveSurvivors()) {
-            System.out.println("\nSHIFT " + shift + ":");
+            log.addEntry("\nSHIFT " + shift + ":");
             executeShift();
 
-            // Regra do enunciado: após os ataques, retiram-se os mortos
             heroes.cleanDead();
             beasts.cleanDead();
 
-            System.out.println("Survivors - Heroes: " + heroes.getSize() + " | Beasts: " + beasts.getSize());
+            log.addEntry("Survivors - Heroes: " + heroes.getSize() + " | Beasts: " + beasts.getSize());
             shift++;
         }
-
-        displayWinner();
+        return displayWinner();
     }
 
+    /**
+     * Executes one shift (round of duels).
+     */
     private void executeShift() {
-        // O número de duelos é o tamanho do menor exército
         int numDuels = Math.min(heroes.getSize(), beasts.getSize());
 
+        // Initiative decided only once at the start of battle
+        if (heroesAttackFirst == null) {
+            int hInit = Dice.roll(20);
+            int bInit = Dice.roll(20);
+
+            log.addEntry(String.format("Initial Initiative: Heroes (%d) vs Beasts (%d)", hInit, bInit));
+
+            heroesAttackFirst = (hInit >= bInit);
+
+            log.addEntry(heroesAttackFirst
+                    ? "Heroes won the initiative for the entire battle!"
+                    : "Beasts won the initiative for the entire battle!");
+        }
+
         for (int i = 0; i < numDuels; i++) {
-            Character hero = heroes.getCharacter(i);
-            Character beast = beasts.getCharacter(i);
+            Fightable hero = heroes.getCharacter(i);
+            Fightable beast = beasts.getCharacter(i);
 
-            System.out.println("\nCollision between " + hero.getName() + " and " + beast.getName());
+            if (hero == null || beast == null) continue;
 
-            // O Herói ataca a Besta
-            hero.attack(beast);
+            log.addEntry("\nCollision: " + hero.getName() + " vs " + beast.getName());
 
-            // A Besta ataca o Herói (apenas se ainda estiver viva após o ataque do herói)
-            if (beast.isAlive()) {
-                beast.attack(hero);
+            if (heroesAttackFirst) {
+                log.addEntry(hero.attack(beast));
+                if (beast.isAlive()) {
+                    log.addEntry(beast.attack(hero));
+                }
             } else {
-                System.out.println(beast.getName() + " was defeated and cannot fight back!");
+                log.addEntry(beast.attack(hero));
+                if (hero.isAlive()) {
+                    log.addEntry(hero.attack(beast));
+                }
             }
         }
     }
 
-    private void displayWinner() {
-        System.out.println("\n===============================================");
+    /**
+     * Displays the winner at the end of the battle.
+     */
+    private BattleResult displayWinner() {
+        log.addEntry("\n===============================================");
         if (heroes.haveSurvivors()) {
-            System.out.println("VICTORY FOR THE HEROES! Middle Earth is safe.");
+            log.addEntry("VICTORY FOR THE HEROES! Middle Earth is safe.");
+            log.addEntry("===============================================");
+            return BattleResult.HEROES_WIN;
+        } else if (beasts.haveSurvivors()) {
+            log.addEntry("VICTORY FOR THE BEASTS! Darkness has triumphed.");
+            log.addEntry("===============================================");
+            return BattleResult.BEASTS_WIN;
         } else {
-            System.out.println("VICTORY FOR THE BEASTS! Darkness has triumphed.");
+            log.addEntry("It's a draw!");
+            log.addEntry("===============================================");
+            return BattleResult.DRAW;
         }
-        System.out.println("===============================================");
+    }
+
+    /**
+     * Returns the full battle log.
+     */
+    public String getBattleLog() {
+        return log.getFullLog();
     }
 }

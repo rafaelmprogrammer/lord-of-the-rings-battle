@@ -1,172 +1,213 @@
-
 package pt.com.game.view;
 
+import javafx.animation.FadeTransition;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
-import pt.com.game.controller.GameController;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.util.Duration;
+import pt.com.game.controller.GameController;
+import pt.com.game.exception.InvalidCharacterStatsException;
+import pt.com.game.model.CharacterType;
 
+/**
+ * GraphicView class (JavaFX).
+ * Provides a GUI for the battle game with colored logs, animations, and recruit panels.
+ */
 public class GraphicView extends Application {
-    // Instância única do Controller para esta janela
-    private final GameController controller = new GameController();
-    private static final int LINE_DELAY = 500; // Altera aqui para testar diferentes velocidades
+    // Singleton controller
+    private final GameController controller = GameController.getInstance();
+    private static final int LINE_DELAY = 600;
+
+    private TextFlow logFlow;
+    private ScrollPane scrollPane;
+    private VBox heroPanel;
+    private VBox beastPanel;
 
     @Override
     public void start(Stage stage) {
-        // 1. Layout Principal
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(20));
 
-        // --- TOPO: Título ---
+        // --- TOP ---
         Label title = new Label("LOTR: Battle for Middle-earth");
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         root.setTop(title);
         BorderPane.setAlignment(title, Pos.CENTER);
 
-        // --- CENTRO: Log da Batalha ---
-        // Definimos como variável final ou de instância para aceder no botão abaixo
-        TextArea battleLog = new TextArea();
-        battleLog.setPromptText("Aguardando início da batalha...");
-        battleLog.setEditable(false);
-        battleLog.setPrefWidth(400);
-        root.setCenter(battleLog);
+        // --- CENTER: TextFlow with colors ---
+        logFlow = new TextFlow();
+        logFlow.setPadding(new Insets(10));
+        scrollPane = new ScrollPane(logFlow);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefHeight(400);
 
-        // --- ESQUERDA: Painel de Heróis ---
-        VBox heroPanel = createArmyPanel("HEROES", new String[]{"Elf", "Human", "Hobbit"}, battleLog);
+        // Auto-scroll: sempre rola para baixo quando adiciona texto
+        logFlow.getChildren().addListener((javafx.collections.ListChangeListener<javafx.scene.Node>) (c) -> {
+            scrollPane.setVvalue(1.0);
+        });
+
+        root.setCenter(scrollPane);
+
+        // --- SIDE PANELS ---
+        heroPanel = createArmyPanel("HEROES", new String[]{"Elf", "Human", "Hobbit"});
+        beastPanel = createArmyPanel("BEASTS", new String[]{"Orc", "Troll"});
         root.setLeft(heroPanel);
-
-        // --- DIREITA: Painel de Bestas ---
-        VBox beastPanel = createArmyPanel("BEASTS", new String[]{"Orc", "Troll"}, battleLog);
         root.setRight(beastPanel);
 
-        // --- BAIXO: Botão de Luta ---
-        Button fightBtn = getButton(battleLog);
-
+        // --- BOTTOM: Button ---
+        Button fightBtn = getFightButton();
         root.setBottom(fightBtn);
         BorderPane.setAlignment(fightBtn, Pos.CENTER);
         BorderPane.setMargin(fightBtn, new Insets(20, 0, 0, 0));
 
-
-        // 2. Configuração da Cena
         Scene scene = new Scene(root, 1000, 600);
-        stage.setTitle("Senhor dos Anéis - Jogo de Batalha");
+        stage.setTitle("Lord of the Rings - Battle Game");
         stage.setScene(scene);
         stage.show();
-
-        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
     }
 
-    private Button getButton(TextArea battleLog) {
+    private Button getFightButton() {
         Button fightBtn = new Button("START BATTLE");
         fightBtn.setStyle("-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;");
         fightBtn.setPrefSize(200, 40);
 
-        // AÇÃO DO BOTÃO BATTLE: Chama o novo método do Controller
         fightBtn.setOnAction(e -> {
             if (!controller.canStartBattle()) {
-                new Alert(Alert.AlertType.INFORMATION, "Ainda não pode começar: ambos os exércitos precisam de combatentes!").show();
+                new Alert(Alert.AlertType.INFORMATION, "Cannot start: both armies need combatants!").show();
             } else {
-                battleLog.appendText("\n--- A BATALHA COMEÇOU ---\n");
+                appendColoredText("\n--- THE BATTLE HAS BEGUN ---\n", Color.BLACK, true);
 
-                // 1. Obtemos o texto completo do controller
                 String fullResult = controller.startBattleAndReturnLog();
-
-                // 2. Criamos uma animação para adicionar uma linha de cada vez
                 String[] lines = fullResult.split("\n");
                 Timeline timeline = new Timeline();
 
                 for (int i = 0; i < lines.length; i++) {
                     final String line = lines[i];
-                    // Adiciona um KeyFrame para cada linha com um atraso de 700ms entre elas para ler com calma deve ser entre 500 e 800
                     KeyFrame frame = new KeyFrame(Duration.millis(LINE_DELAY * i), event -> {
-                        battleLog.appendText(line + "\n");
-                        battleLog.setScrollTop(Double.MAX_VALUE);
+                        processLineWithStyles(line);
                     });
                     timeline.getKeyFrames().add(frame);
                 }
 
-                // Desativa o botão durante a luta para evitar cliques repetidos
                 fightBtn.setDisable(true);
                 timeline.setOnFinished(event -> fightBtn.setDisable(false));
-
                 timeline.play();
             }
         });
         return fightBtn;
     }
 
-    /**
-     * Cria os painéis laterais de inserção de personagens.
-     */
-    private VBox createArmyPanel(String title, String[] races, TextArea log) {
+    private void processLineWithStyles(String line) {
+        if (line.trim().isEmpty()) return;
+
+        Color color = Color.BLACK;
+        boolean bold = false;
+
+        if (line.contains("Initiative")) {
+            color = Color.GOLDENROD;
+            bold = true;
+        } else if (line.contains("Orc") || line.contains("Troll") || line.contains("Beast")) {
+            if (line.contains("strikes")) {
+                color = Color.FIREBRICK;
+                applyFlash(heroPanel);
+            }
+        } else if (line.contains("Elf") || line.contains("Human") || line.contains("Hobbit") || line.contains("Hero")) {
+            if (line.contains("strikes")) {
+                color = Color.DARKGREEN;
+                applyFlash(beastPanel);
+            }
+        } else if (line.contains("VICTORY")) {
+            color = line.contains("HEROES") ? Color.DARKGREEN : Color.FIREBRICK;
+            bold = true;
+        } else if (line.contains("DRAW")) {
+            color = Color.GRAY;
+            bold = true;
+        }
+
+        appendColoredText(line + "\n", color, bold);
+    }
+
+    private void applyFlash(VBox panel) {
+        FadeTransition ft = new FadeTransition(Duration.millis(200), panel);
+        ft.setFromValue(1.0);
+        ft.setToValue(0.4);
+        ft.setCycleCount(2);
+        ft.setAutoReverse(true);
+        ft.play();
+    }
+
+    private void appendColoredText(String message, Color color, boolean bold) {
+        Text text = new Text(message);
+        text.setFill(color);
+        if (bold) {
+            text.setFont(Font.font("System", FontWeight.BOLD, 13));
+        }
+        logFlow.getChildren().add(text);
+    }
+
+    private VBox createArmyPanel(String title, String[] races) {
         VBox panel = new VBox(10);
         panel.setPadding(new Insets(10));
+        panel.setPrefWidth(220);
         panel.setStyle("-fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-background-color: #f9f9f9;");
 
         Label lblTitle = new Label(title);
         lblTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
 
         TextField nameField = new TextField();
-        nameField.setPromptText("Nome");
+        nameField.setPromptText("Name");
 
         TextField hpField = new TextField();
-        hpField.setPromptText("Vida (HP)");
+        hpField.setPromptText("Life (HP)");
 
         ComboBox<String> raceCombo = new ComboBox<>();
         raceCombo.getItems().addAll(races);
         raceCombo.getSelectionModel().selectFirst();
 
-        Button addBtn = new Button("Adicionar " + title);
+        Button addBtn = new Button("Add " + title);
         addBtn.setMaxWidth(Double.MAX_VALUE);
 
-        // AÇÃO DO BOTÃO ADICIONAR
         addBtn.setOnAction(e -> {
             String name = nameField.getText().trim();
             String race = raceCombo.getValue();
 
-            // Validação imediata com Pop-up (Ponto 2)
             if (name.isEmpty()) {
-                new Alert(Alert.AlertType.WARNING, "Por favor, introduza um nome!").show();
+                new Alert(Alert.AlertType.WARNING, "Please enter a name!").show();
                 return;
             }
 
             try {
                 int hp = Integer.parseInt(hpField.getText());
+                CharacterType type = CharacterType.valueOf(race.toUpperCase());
 
-                if (hp <= 0) {
-                    new Alert(Alert.AlertType.WARNING, "A vida deve ser maior que 0!").show();
-                    return;
+                if (title.equals("HEROES")) {
+                    controller.addHero(name, hp, 30, type);
+                } else {
+                    controller.addBeast(name, hp, 30, type);
                 }
 
-                boolean success = title.equals("HEROES") ?
-                        controller.validateAndAddHero(name, hp, 30, race) :
-                        controller.validateAndAddBeast(name, hp, 30, race);
-
-                if (success) {
-                    // Log que acumula texto em vez de substituir (Ponto 1)
-                    log.appendText("Novo recruta: " + name + " (" + race + ") juntou-se aos " + title + "\n");
-
-                    // Limpeza de campos (Ponto 2)
-                    nameField.clear();
-                    hpField.clear();
-                }
+                appendColoredText("New recruit: " + name + " (" + race + ") joined\n", Color.BLUE, false);
+                nameField.clear();
+                hpField.clear();
             } catch (NumberFormatException ex) {
-                new Alert(Alert.AlertType.ERROR, "O campo Vida deve ser um número inteiro!").show();
+                new Alert(Alert.AlertType.ERROR, "Invalid HP!").show();
+            } catch (InvalidCharacterStatsException ex) {
+                new Alert(Alert.AlertType.ERROR, ex.getMessage()).show();
             }
         });
 
         panel.getChildren().addAll(lblTitle, nameField, hpField, raceCombo, addBtn);
         return panel;
-    }
-
-    public static void launchGUI(String[] args) {
-        launch(args);
     }
 }

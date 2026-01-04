@@ -1,8 +1,13 @@
 package pt.com.game.model;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for Battle flow.
+ * Validates that battles end correctly depending on army composition.
+ */
 class BattleFlowTest {
 
     @Test
@@ -10,13 +15,44 @@ class BattleFlowTest {
         Army heroes = new Army();
         Army beasts = new Army();
 
-        heroes.addCharacter(new Hobbit("Frodo", 1, 0)); // Fraco
-        beasts.addCharacter(new Orc("Lurtz", 100, 50)); // Forte
+        heroes.addCharacter(new Hobbit("Frodo", 1, 0)); // Weak
+        beasts.addCharacter(new Orc("Lurtz", 100, 50)); // Strong
 
         Battle battle = new Battle(heroes, beasts);
-        battle.executeCompleteBattle(); // Método que corre o loop while
+        battle.executeCompleteBattle();
 
-        assertFalse(heroes.haveSurvivors(), "A batalha deve terminar com o exército de heróis vazio");
-        assertTrue(beasts.haveSurvivors(), "As bestas devem ser as vencedoras neste cenário");
+        assertFalse(heroes.haveSurvivors(), "Battle should end with hero army wiped out.");
+        assertTrue(beasts.haveSurvivors(), "Beasts should be the winners in this scenario.");
+    }
+
+    @Test
+    void testBattleEndsWhenBeastArmyIsWiped() {
+        Army heroes = new Army();
+        Army beasts = new Army();
+
+        heroes.addCharacter(new Elf("Legolas", 200, 50)); // Strong
+        beasts.addCharacter(new Orc("WeakOrc", 1, 0));    // Weak
+
+        Battle battle = new Battle(heroes, beasts);
+        battle.executeCompleteBattle();
+
+        assertTrue(heroes.haveSurvivors(), "Heroes should be the winners in this scenario.");
+        assertFalse(beasts.haveSurvivors(), "Battle should end with beast army wiped out.");
+    }
+
+    @Test
+    void testBattleWithEqualStrengthArmies() {
+        Army heroes = new Army();
+        Army beasts = new Army();
+
+        heroes.addCharacter(new Human("Aragorn", 100, 30));
+        beasts.addCharacter(new Troll("CaveTroll", 100, 30));
+
+        Battle battle = new Battle(heroes, beasts);
+        battle.executeCompleteBattle();
+
+        // One of the armies must be wiped out
+        assertTrue(!heroes.haveSurvivors() || !beasts.haveSurvivors(),
+                "Battle must end with one army defeated.");
     }
 }

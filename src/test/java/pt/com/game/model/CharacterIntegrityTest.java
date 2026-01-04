@@ -1,26 +1,58 @@
 package pt.com.game.model;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for Character integrity rules.
+ * Ensures health and armor boundaries are respected.
+ */
 class CharacterIntegrityTest {
 
     @Test
     void testHealthCannotBeNegative() {
         Human target = new Human("Target", 100, 10);
-        target.getDamage(500); // Dano muito superior à vida
+        target.takeDamage(500); // Excessive damage
 
-        assertEquals(0, target.getLife(), "A vida deve ser fixada em 0 e nunca negativa");
-        assertFalse(target.isAlive());
+        assertEquals(0, target.getLife(), "Life should be fixed at 0 and never negative.");
+        assertFalse(target.isAlive(), "Character should be marked as dead when life reaches 0.");
     }
 
     @Test
     void testArmorReductionBoundary() {
-        // Testar se um Orc ataca alguém com 0 de armadura
         Orc orc = new Orc("Orc", 100, 10);
         Human target = new Human("Target", 100, 0);
 
         orc.attack(target);
-        assertEquals(0, target.getArmour(), "Redução de 10% de zero deve continuar a ser zero");
+        assertEquals(0, target.getArmour(), "Armor reduction of 10% from zero should remain zero.");
+    }
+
+    @Test
+    void testDamageReducesLifeCorrectly() {
+        Human target = new Human("Target", 100, 10);
+        target.takeDamage(30);
+
+        assertEquals(70, target.getLife(), "Life should decrease correctly after taking damage.");
+        assertTrue(target.isAlive(), "Character should still be alive with positive life.");
+    }
+
+    @Test
+    void testArmorCannotBeNegative() {
+        Human target = new Human("Target", 100, 5);
+        target.setArmour(-50); // Force invalid value
+
+        assertTrue(target.getArmour() >= 0, "Armor should never be negative.");
+    }
+
+    @Test
+    void testAttackReturnsLogMessage() {
+        Human hero = new Human("Hero", 100, 20);
+        Orc beast = new Orc("Orc", 100, 20);
+
+        String log = hero.attack(beast);
+        assertNotNull(log, "Attack should return a log message.");
+        assertTrue(log.contains("Hero") || log.contains("Orc"),
+                "Log should mention attacker or defender names.");
     }
 }

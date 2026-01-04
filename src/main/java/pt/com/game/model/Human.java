@@ -1,19 +1,15 @@
 package pt.com.game.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
+/**
+ * Human hero class.
+ * Humans have no special attack rules and use the base Hero logic.
+ */
 public class Human extends Hero {
 
     public Human(String name, int life, int armour) {
         super(name, life, armour);
     }
 
-    @Override
-    public int calculateAttackPower(Character opponent) {
-        // Não tem regras especiais, apenas retorna a lógica da classe pai (Heroi)
-        return super.calculateAttackPower(opponent);
-    }
+    // No need to override calculateAttackPower since it is identical to Hero.
+    // We inherit the base Hero logic directly.
 }

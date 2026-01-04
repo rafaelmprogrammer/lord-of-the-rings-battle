@@ -7,36 +7,44 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import pt.com.game.view.GraphicView;
 
+/**
+ * Launcher class.
+ * Provides a selector window to choose between Console mode and GUI mode.
+ */
 public class Launcher extends Application {
 
     public static void main(String[] args) {
-        launch(args);
+        launch(args); // inicia a janela de seleção
     }
 
     @Override
     public void start(Stage primaryStage) {
-        primaryStage.setTitle("LOTR: Selector");
+        primaryStage.setTitle("LOTR: Mode Selector");
 
-        Label label = new Label("Como deseja jogar hoje?");
+        Label label = new Label("How do you want to play today?");
         label.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
 
-        // Botão para abrir a GUI que já construímos
-        Button btnGui = new Button("Modo Janela (Interface Gráfica)");
+        // Botão para abrir GUI mode
+        Button btnGui = new Button("Graphic Mode (Window)");
         btnGui.setPrefWidth(250);
         btnGui.setOnAction(e -> {
-            new GraphicView().start(new Stage()); // Abre a GraphicView
-            primaryStage.close(); // Fecha o seletor
+            System.out.println("Starting Graphic Mode...");
+            primaryStage.close();
+            try {
+                new pt.com.game.view.GraphicView().start(new Stage()); // abre a GUI diretamente
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
         });
 
-        // Botão para abrir o modo consola
-        Button btnConsole = new Button("Modo Consola (Terminal)");
+        // Botão para abrir Console mode
+        Button btnConsole = new Button("Console Mode (Terminal)");
         btnConsole.setPrefWidth(250);
         btnConsole.setOnAction(e -> {
-            System.out.println("--- Modo Consola Ativado ---");
-            primaryStage.close(); // Fecha a janela para libertar o terminal
-            App.main(new String[]{}); // Chama o teu App.java original
+            System.out.println("--- Console Mode Activated ---");
+            primaryStage.close();
+            App.main(new String[]{}); // chama o entry point consola
         });
 
         VBox layout = new VBox(15, label, btnGui, btnConsole);
