@@ -10,7 +10,6 @@ public class ConsoleView {
     private static final String RESET = "\u001B[0m";
     private static final String RED = "\u001B[31m";
     private static final String GREEN = "\u001B[32m";
-    private static final String YELLOW = "\u001B[33m";
     private static final String BLUE = "\u001B[34m";
 
     /**
@@ -23,12 +22,6 @@ public class ConsoleView {
         }
     }
 
-    /**
-     * Displays a separator line.
-     */
-    public void displaySeparator() {
-        System.out.println("--------------------------------------------------");
-    }
 
     /**
      * Displays a formatted title.
@@ -54,10 +47,6 @@ public class ConsoleView {
      */
     public void displaySuccess(String success) {
         System.out.println(GREEN + "[SUCCESS] " + success + RESET);
-    }
-
-    public void displayBattleLog(String result) {
-        System.out.println(result);
     }
 
     public void displaySurvivor(String name, int hp) {

@@ -1,5 +1,6 @@
 package pt.com.game.controller;
 
+import lombok.Getter;
 import pt.com.game.exception.BattleException;
 import pt.com.game.exception.InvalidCharacterStatsException;
 import pt.com.game.model.*;
@@ -14,8 +15,8 @@ public class GameController {
     private static GameController instance;
 
     // Armies are the "source of truth" of the game
-    private final Army heroes;
-    private final Army beasts;
+    @Getter private final Army heroes;
+    @Getter private final Army beasts;
 
     // Private constructor to enforce Singleton
     private GameController() {
