@@ -75,4 +75,12 @@ public class GameController {
             return "Battle Error: " + ex.getMessage();
         }
     }
+
+    public Army getHeroes() {
+        return heroes;
+    }
+
+    public Army getBeasts() {
+        return beasts;
+    }
 }

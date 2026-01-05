@@ -5,6 +5,7 @@ import pt.com.game.exception.ArmyEmptyException;
 import pt.com.game.exception.InvalidCharacterStatsException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -72,5 +73,12 @@ public class Army {
      */
     public boolean isEmpty() {
         return members.isEmpty();
+    }
+
+    /**
+     * Returns an unmodifiable list of members.
+     */
+    public List<Fightable> getMembers() {
+        return Collections.unmodifiableList(members);
     }
 }

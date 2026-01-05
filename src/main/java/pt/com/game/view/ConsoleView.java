@@ -6,6 +6,12 @@ package pt.com.game.view;
  * Keeps presentation logic separated from the Model and Controller.
  */
 public class ConsoleView {
+    // ANSI Colors
+    private static final String RESET = "\u001B[0m";
+    private static final String RED = "\u001B[31m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String BLUE = "\u001B[34m";
 
     /**
      * Displays a generic message.
@@ -39,7 +45,7 @@ public class ConsoleView {
      * @param error the error message
      */
     public void displayError(String error) {
-        System.err.println("[ERROR] " + error);
+        System.err.println(RED + "[ERROR] " + error + RESET);
     }
 
     /**
@@ -47,10 +53,14 @@ public class ConsoleView {
      * @param success the success message
      */
     public void displaySuccess(String success) {
-        System.out.println("[SUCCESS] " + success);
+        System.out.println(GREEN + "[SUCCESS] " + success + RESET);
     }
 
     public void displayBattleLog(String result) {
         System.out.println(result);
+    }
+
+    public void displaySurvivor(String name, int hp) {
+        System.out.println(BLUE + "- " + name + " [HP: " + hp + "]" + RESET);
     }
 }

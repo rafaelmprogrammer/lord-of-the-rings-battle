@@ -28,7 +28,34 @@ public class App {
         // Start battle if valid
         if (controller.canStartBattle()) {
             String result = controller.startBattleAndReturnLog();
-            view.displayBattleLog(result); // usa ConsoleView para output formatado
+            
+            // Dramatic print: line by line
+            String[] lines = result.split("\n");
+            for (String line : lines) {
+                view.displayMessage(line);
+                try {
+                    Thread.sleep(150); // 150ms pause for dramatic effect
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+
+            // Post-Battle Report
+            view.displayTitle("Post-Battle Survivor Report");
+            if (controller.getHeroes().haveSurvivors()) {
+                view.displaySuccess("Heroes that survived:");
+                controller.getHeroes().getMembers().forEach(h -> 
+                    view.displaySurvivor(h.getName(), h.getLife())
+                );
+            } else if (controller.getBeasts().haveSurvivors()) {
+                view.displayError("Beasts that survived:");
+                controller.getBeasts().getMembers().forEach(b -> 
+                    view.displaySurvivor(b.getName(), b.getLife())
+                );
+            } else {
+                view.displayMessage("No one survived the carnage.");
+            }
+
         } else {
             view.displayError("Error: Armies are empty!");
         }
