@@ -5,9 +5,8 @@ import pt.com.game.exception.BattleException;
 
 
 /**
- * Battle class.
- * Executes the combat between two armies (heroes vs beasts).
- * Handles initiative, shifts, duels, and declares the winner.
+ * Orchestrates the combat between two armies. 
+ * Executes turns (shifts) until total victory or a draw is achieved.
  */
 @Getter
 public class Battle {
@@ -26,8 +25,8 @@ public class Battle {
     }
 
     /**
-     * Executes the entire battle until one army is defeated.
-     * @return the result of the battle
+     * Runs the simulation loop until one side is wiped out.
+     * @return The final result of the confrontation.
      */
     public BattleResult executeCompleteBattle() {
         log.addEntry("--- THE FIGHT HAS BEGUN! ---");
@@ -46,7 +45,8 @@ public class Battle {
     }
 
     /**
-     * Executes one shift (round of duels).
+     * Executes a single round of duels between positioned opponents.
+     * Heroes always strike first in each duel.
      */
     private void executeShift() {
         int numDuels = Math.min(heroes.getSize(), beasts.getSize());

@@ -1,8 +1,7 @@
 package pt.com.game.model;
 
 /**
- * Elf hero class.
- * Elves gain +10 attack power when fighting Orcs.
+ * Elves are Heroes with a natural hatred for Orcs.
  */
 public class Elf extends Hero {
 
@@ -13,6 +12,7 @@ public class Elf extends Hero {
     @Override
     public int calculateAttackPower(Fightable opponent) {
         int power = super.calculateAttackPower(opponent);
+        // Requirement: Elves gain +10 power when fighting Orcs
         if (opponent instanceof Orc) power += ELF_BONUS;
         return power;
     }

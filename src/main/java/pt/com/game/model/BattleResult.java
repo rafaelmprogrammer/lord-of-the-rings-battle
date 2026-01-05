@@ -1,7 +1,7 @@
 package pt.com.game.model;
 
 /**
- * Enum for battle results.
+ * Represents the possible terminal states of a battle simulation.
  */
 public enum BattleResult {
     HEROES_WIN,

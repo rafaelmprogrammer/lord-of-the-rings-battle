@@ -1,3 +1,9 @@
+/*
+  Custom theme for the Lord of the Rings Battle Game.
+  Focuses on a 'parchment and leather' aesthetic to match the fantasy setting.
+*/
+
+
 /* Root background: dark leather tone */
 .root {
     -fx-background-color: #2c1e14;

@@ -21,7 +21,7 @@ public abstract class Hero extends Character {
 
     @Override
     public int calculateAttackPower(Fightable opponent) {
-        // Roll two dice between 0 and HERO_DICE_MAX
+        // Requirement: Heroes throw 2 dice (0-100) and take the highest value
         return Dice.rollTwoAndTakeMax(HERO_DICE_MAX);
     }
 }

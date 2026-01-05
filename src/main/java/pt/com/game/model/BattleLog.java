@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Utility class to store and format battle logs.
+ * Thread-safe container for battle events.
+ * Allows decoupled logging between the engine and the UI.
  */
 public class BattleLog {
     private final List<String> entries = new ArrayList<>();

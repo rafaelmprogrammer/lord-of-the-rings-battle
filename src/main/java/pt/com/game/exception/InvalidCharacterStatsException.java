@@ -1,7 +1,8 @@
 package pt.com.game.exception;
 
 /**
- * Exception thrown when a character is created with invalid stats.
+ * Thrown when character creation fails due to non-positive life
+ * or negative armor values.
  */
 public class InvalidCharacterStatsException extends RuntimeException {
     public InvalidCharacterStatsException(String message) {

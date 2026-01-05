@@ -1,9 +1,8 @@
 package pt.com.game.view;
 
 /**
- * ConsoleView class.
- * Handles all console output for the game.
- * Keeps presentation logic separated from the Model and Controller.
+ * Handles terminal-based presentation.
+ * Uses ANSI escape codes to provide colorized feedback for the user.
  */
 public class ConsoleView {
     // ANSI Colors
@@ -14,6 +13,7 @@ public class ConsoleView {
 
     /**
      * Displays a generic message.
+     *
      * @param message the message to display
      */
     public void displayMessage(String message) {
@@ -25,6 +25,7 @@ public class ConsoleView {
 
     /**
      * Displays a formatted title.
+     *
      * @param title the title to display
      */
     public void displayTitle(String title) {
@@ -35,6 +36,7 @@ public class ConsoleView {
 
     /**
      * Displays an error message in a standardized format.
+     *
      * @param error the error message
      */
     public void displayError(String error) {
@@ -43,6 +45,7 @@ public class ConsoleView {
 
     /**
      * Displays a success message in a standardized format.
+     *
      * @param success the success message
      */
     public void displaySuccess(String success) {
@@ -51,5 +54,24 @@ public class ConsoleView {
 
     public void displaySurvivor(String name, int hp) {
         System.out.println(BLUE + "- " + name + " [HP: " + hp + "]" + RESET);
+    }
+
+    /**
+     * Processes a single log line and prints it with ANSI colors in the terminal.
+     */
+    public void displayColoredLogLine(String line) {
+        if (line.contains("[Hero Attack]")) {
+            System.out.println(GREEN + line + RESET);
+        } else if (line.contains("[Beast Counter-Attack]")) {
+            System.out.println(RED + line + RESET);
+        } else if (line.contains("VICTORY FOR THE HEROES")) {
+            System.out.println(GREEN + "\u001B[1m" + line + RESET); // Negrito + Verde
+        } else if (line.contains("VICTORY FOR THE BEASTS")) {
+            System.out.println(RED + "\u001B[1m" + line + RESET);   // Negrito + Vermelho
+        } else if (line.contains("Duel")) {
+            System.out.println("\u001B[33m" + line + RESET);        // Amarelo para cabeçalhos de duelo
+        } else {
+            System.out.println(line); // Texto normal
+        }
     }
 }

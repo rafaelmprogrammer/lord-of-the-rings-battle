@@ -21,8 +21,9 @@ import pt.com.game.exception.InvalidCharacterStatsException;
 import pt.com.game.model.CharacterType;
 
 /**
- * GraphicView class (JavaFX).
- * Provides a GUI for the battle game with colored logs, animations, and recruit panels.
+ * JavaFX implementation of the game interface.
+ * Features interactive army recruitment, animated combat logs,
+ * and visual feedback for damage.
  */
 public class GraphicView extends Application {
     // Singleton controller
@@ -41,7 +42,8 @@ public class GraphicView extends Application {
 
         // --- TOP ---
         Label title = new Label("LOTR: Battle for Middle-earth");
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
+        // Remove o setStyle inline e usa a classe do CSS
+        title.getStyleClass().add("title-label");
         root.setTop(title);
         BorderPane.setAlignment(title, Pos.CENTER);
 
@@ -52,7 +54,7 @@ public class GraphicView extends Application {
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefHeight(400);
 
-        // Auto-scroll: sempre rola para baixo quando adiciona texto
+        // Autoscroll: sempre rola para baixo quando adiciona texto
         logFlow.getChildren().addListener((javafx.collections.ListChangeListener<javafx.scene.Node>) (c) -> scrollPane.setVvalue(1.0));
 
         root.setCenter(scrollPane);
@@ -70,6 +72,15 @@ public class GraphicView extends Application {
         BorderPane.setMargin(fightBtn, new Insets(20, 0, 0, 0));
 
         Scene scene = new Scene(root, 1000, 600);
+        
+        // Safe loading of CSS to avoid NullPointerException
+        java.net.URL cssURL = getClass().getResource("/style.css");
+        if (cssURL != null) {
+            scene.getStylesheets().add(cssURL.toExternalForm());
+        } else {
+            System.err.println("[WARNING] style.css not found in resources folder.");
+        }
+
         stage.setTitle("Lord of the Rings - Battle Game");
         stage.setScene(scene);
         stage.show();
@@ -104,6 +115,10 @@ public class GraphicView extends Application {
         return fightBtn;
     }
 
+    /**
+     * Processes log lines to apply specific styles (colors/bold)
+     * based on character types and events.
+     */
     private void processLineWithStyles(String line) {
         if (line.trim().isEmpty()) return;
 
@@ -156,7 +171,8 @@ public class GraphicView extends Application {
         VBox panel = new VBox(10);
         panel.setPadding(new Insets(10));
         panel.setPrefWidth(220);
-        panel.setStyle("-fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-background-color: #f9f9f9;");
+        // Remove o setStyle inline e usa a classe .panel do CSS
+        panel.getStyleClass().add("panel");
 
         Label lblTitle = new Label(title);
         lblTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
@@ -168,7 +184,7 @@ public class GraphicView extends Application {
         hpField.setPromptText("Life (HP)");
 
         TextField armorField = new TextField();
-        hpField.setPromptText("Armor");
+        armorField.setPromptText("Armor");
 
         ComboBox<String> raceCombo = new ComboBox<>();
         raceCombo.getItems().addAll(races);

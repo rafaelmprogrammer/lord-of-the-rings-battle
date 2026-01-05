@@ -6,9 +6,9 @@ import pt.com.game.exception.InvalidCharacterStatsException;
 import pt.com.game.model.*;
 
 /**
- * GameController (Singleton).
- * Coordinates armies, validates character creation, and runs battles.
- * Acts as the bridge between Model and View.
+ * Main Controller (Singleton).
+ * Bridges the gap between the UI (Console/GUI) and the Game Logic.
+ * Responsible for validating input and initializing battle scenarios.
  */
 public class GameController {
     // Singleton instance
@@ -83,7 +83,8 @@ public class GameController {
     }
 
     /**
-     * Method for GUI and Console. Captures the battle log or returns error.
+     * Starts the battle simulation and captures the outcome.
+     * @return A complete string log of the battle history.
      */
     public String startBattleAndReturnLog() {
         try {

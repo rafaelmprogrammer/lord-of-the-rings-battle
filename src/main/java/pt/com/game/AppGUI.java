@@ -4,8 +4,8 @@ import javafx.application.Application;
 import pt.com.game.view.GraphicView;
 
 /**
- * Application entry point for the GUI version.
- * Launches the JavaFX GraphicView.
+ * Entry point for the Graphic User Interface mode.
+ * Delegates execution to the JavaFX application thread.
  */
 public class AppGUI {
     public static void main(String[] args) {

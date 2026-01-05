@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for Character integrity rules.
- * Ensures health and armor boundaries are respected.
+ * Validates data integrity and boundary conditions for character attributes,
+ * ensuring values like HP and Armor never reach invalid states.
  */
 class CharacterIntegrityTest {
 

@@ -21,12 +21,12 @@ public abstract class Beast extends Character {
 
     @Override
     public int calculateAttackPower(Fightable opponent) {
-        // Roll one die between 0 and BEAST_DICE_MAX
+        // Requirement: Beasts throw a single die (0-90)
         return Dice.roll(BEAST_DICE_MAX);
     }
 
     /**
-     * Default: Beasts do not reduce opponent armour.
+     * Default: Beasts do not reduce opponent armor.
      * Orcs override this to apply reduction.
      */
     @Override

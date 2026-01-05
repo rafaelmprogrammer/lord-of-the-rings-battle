@@ -1,8 +1,7 @@
 package pt.com.game.model;
 
 /**
- * Hobbit hero class.
- * Hobbits suffer -5 attack power when fighting Trolls (fear penalty).
+ * Hobbits are Heroes who suffer from fear when facing massive Trolls.
  */
 public class Hobbit extends Hero {
 
@@ -13,6 +12,7 @@ public class Hobbit extends Hero {
     @Override
     public int calculateAttackPower(Fightable opponent) {
         int power = super.calculateAttackPower(opponent);
+        // Requirement: Hobbits lose 5 of power when fighting Trolls
         if (opponent instanceof Troll) power += HOBBIT_PENALTY;
         return power;
     }

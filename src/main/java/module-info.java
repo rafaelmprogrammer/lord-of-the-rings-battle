@@ -1,3 +1,8 @@
+/**
+ * Java Module System configuration.
+ * Defines dependencies and reflective access for JavaFX and Lombok.
+ */
+
 module pt.com.game {
     requires javafx.controls;
     requires javafx.graphics;

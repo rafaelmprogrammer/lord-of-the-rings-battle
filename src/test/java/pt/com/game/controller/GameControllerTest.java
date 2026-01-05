@@ -1,61 +1,48 @@
 package pt.com.game.controller;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import pt.com.game.exception.InvalidCharacterStatsException;
+import pt.com.game.model.CharacterType;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for GameController.
- * Validates character creation and battle preconditions.
+ * Integration tests for the GameController.
+ * Since the Controller is a Singleton, the setUp method is crucial to
+ * reset the army states between individual test runs.
  */
 class GameControllerTest {
     private GameController controller;
 
     @BeforeEach
     void setUp() {
-        controller = GameController.getInstance(); // usar Singleton
+        controller = GameController.getInstance();
+        // Limpar exércitos para isolar os testes
+        controller.getHeroes().cleanDead();
+        controller.getBeasts().cleanDead();
+
+        // Manual cleanup of the Singleton state to ensure test isolation
+        controller.getHeroes().getMembers().forEach(h -> h.takeDamage(9999));
+        controller.getBeasts().getMembers().forEach(b -> b.takeDamage(9999));
+        controller.getHeroes().cleanDead();
+        controller.getBeasts().cleanDead();
     }
 
-    /*@Test
+    @Test
     void testValidateAndAddHeroWithInvalidData() {
-        // Test 1: Negative health
-        boolean resultNegHealth = controller.validateAndAddHero("Invalid", -10, 20, "Elf");
-        assertFalse(resultNegHealth, "Should not allow heroes with negative health.");
+        // Business rule: Health must be positive and armor non-negative
+        assertThrows(InvalidCharacterStatsException.class, () -> controller.addHero("Invalid", -10, 20, CharacterType.ELF));
 
-        // Test 2: Empty or blank name
-        boolean resultEmptyName = controller.validateAndAddHero("   ", 100, 20, "Human");
-        assertFalse(resultEmptyName, "Should not allow heroes without a valid name.");
-
-        // Test 3: Excessive armor (business rule: max 100)
-        boolean resultHighArmor = controller.validateAndAddHero("Tank", 100, 500, "Hobbit");
-        assertFalse(resultHighArmor, "Should validate reasonable armor limits.");
-    }
-
-    @Test
-    void testValidateAndAddBeastWithInvalidData() {
-        // Test 1: Null name
-        boolean resultNullName = controller.validateAndAddBeast(null, 100, 30, "Orc");
-        assertFalse(resultNullName, "Should not allow beasts with null name.");
-
-        // Test 2: Negative health
-        boolean resultNegHealth = controller.validateAndAddBeast("BadOrc", -50, 30, "Orc");
-        assertFalse(resultNegHealth, "Should not allow beasts with negative health.");
-
-        // Test 3: Invalid type
-        boolean resultInvalidType = controller.validateAndAddBeast("Unknown", 100, 30, "Dragon");
-        assertFalse(resultInvalidType, "Should not allow beasts of unknown type.");
-    }
-
-    @Test
-    void testBattlePreConditions() {
-        // Controller should prevent starting a battle with empty armies
-        assertFalse(controller.canStartBattle(), "Should not start battle with empty armies.");
+        // Test: Empty name should throw an exception
+        assertThrows(InvalidCharacterStatsException.class, () -> controller.addHero("   ", 100, 20, CharacterType.HUMAN));
     }
 
     @Test
     void testBattleCanStartWithValidArmies() {
-        controller.validateAndAddHero("Legolas", 150, 30, "Elf");
-        controller.validateAndAddBeast("Lurtz", 200, 60, "Orc");
+        controller.addHero("Legolas", 150, 30, CharacterType.ELF);
+        controller.addBeast("Lurtz", 200, 60, CharacterType.ORC);
 
         assertTrue(controller.canStartBattle(), "Battle should start when both armies have survivors.");
-    }*/
+    }
 }

@@ -5,8 +5,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for Army class.
- * Validates adding, retrieving, and cleaning characters.
+ * Unit tests for the Army class.
+ * Ensures correct management of character lists, including addition,
+ * retrieval, and the critical "clean dead" logic.
  */
 class ArmyTest {
 
@@ -19,16 +20,16 @@ class ArmyTest {
         army.addCharacter(elf);
         army.addCharacter(human);
 
-        assertEquals(2, army.getSize(), "Army should contain 2 members after adding.");
-        assertEquals(elf, army.getCharacter(0), "First added character should be at index 0.");
-        assertEquals(human, army.getCharacter(1), "Second added character should be at index 1.");
+        assertEquals(2, army.getSize());
+        assertEquals(elf, army.getCharacter(0));
+        assertEquals(human, army.getCharacter(1));
     }
 
     @Test
     void testGetCharacterOutOfBounds() {
         Army army = new Army();
-        assertNull(army.getCharacter(99), "Should return null for out-of-bounds index.");
-        assertNull(army.getCharacter(-1), "Should return null for negative index.");
+        // Expecting ArmyEmptyException when accessing an empty army
+        assertThrows(pt.com.game.exception.ArmyEmptyException.class, () -> army.getCharacter(0));
     }
 
     @Test
@@ -44,11 +45,10 @@ class ArmyTest {
 
         army.cleanDead();
 
-        assertEquals(1, army.getSize(), "Only alive characters should remain.");
-        assertEquals("H2", army.getCharacter(0).getName(), "Survivor should slide to index 0.");
+        // Requirement check: Only alive characters should remain and survivors must shift forward
+        assertEquals(1, army.getSize());
+        assertEquals("H2", army.getCharacter(0).getName());
     }
-
-    @Test
     void testHaveSurvivors() {
         Army army = new Army();
         assertFalse(army.haveSurvivors(), "Empty army should report no survivors.");

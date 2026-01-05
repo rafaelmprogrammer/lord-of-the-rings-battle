@@ -1,6 +1,5 @@
 package pt.com.game.model;
 
-import lombok.Getter;
 import pt.com.game.exception.ArmyEmptyException;
 import pt.com.game.exception.InvalidCharacterStatsException;
 
@@ -9,11 +8,9 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Army class.
- * Represents a collection of fightable entities (heroes or beasts).
- * Provides methods to manage members and check battle status.
+ * Manages a collection of combatants. 
+ * Handles recruitment, removal of the fallen, and maintains army order.
  */
-@Getter
 public class Army {
     private final List<Fightable> members;
 
@@ -23,6 +20,7 @@ public class Army {
 
     /**
      * Adds a character to the army.
+     *
      * @param character the character to add
      */
     public void addCharacter(Fightable character) {
@@ -33,8 +31,8 @@ public class Army {
     }
 
     /**
-     * Removes all dead characters (life <= 0).
-     * The ArrayList automatically shifts remaining elements.
+     * Removes dead characters from the list. 
+     * Per requirements, remaining members shift forward to cover the gaps.
      */
     public void cleanDead() {
         members.removeIf(p -> !p.isAlive());
@@ -49,10 +47,11 @@ public class Army {
 
     /**
      * Gets the character at a specific index (for 1vs1 duels).
+     *
      * @param index position in the list
      * @return fightable at index
-     * @throws ArmyEmptyException if army is empty
-     * @throws IndexOutOfBoundsException if index is invalid
+     * @throws ArmyEmptyException        if the army is empty
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     public Fightable getCharacter(int index) {
         if (members.isEmpty()) {
@@ -62,7 +61,8 @@ public class Army {
     }
 
     /**
-     * Checks if the army still has at least one survivor.
+     * Checks if there's at least one warrior standing.
+     * @return true if there are survivors.
      */
     public boolean haveSurvivors() {
         return members.stream().anyMatch(Fightable::isAlive);

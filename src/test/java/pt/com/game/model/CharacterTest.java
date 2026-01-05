@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for Character rules and integrity.
- * Covers special race rules, damage logic, army management, and attack boundaries.
+ * Comprehensive tests for character behavior, including special race rules,
+ * damage capping, and life status transitions.
  */
 class CharacterTest {
 

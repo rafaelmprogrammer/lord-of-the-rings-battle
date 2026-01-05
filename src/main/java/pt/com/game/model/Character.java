@@ -5,8 +5,8 @@ import lombok.Setter;
 import pt.com.game.exception.InvalidCharacterStatsException;
 
 /**
- * Base abstract class for all characters in the game.
- * Implements core attributes and combat logic.
+ * Abstract base for all characters, providing common logic for life management,
+ * armor checks, and the core attack workflow.
  */
 @Getter
 @Setter
@@ -36,7 +36,7 @@ public abstract class Character implements Fightable {
     public abstract int calculateAttackPower(Fightable opponent);
 
     /**
-     * Default: characters do not reduce opponent armour.
+     * Default: characters do not reduce opponent armor.
      * Orcs override this to apply reduction.
      */
     public boolean reducesOpponentArmour() {
@@ -54,23 +54,34 @@ public abstract class Character implements Fightable {
         }
     }
 
+    /**
+     * Manual setter to ensure armor is never negative.
+     * Overrides Lombok's default setter.
+     */
+    public void setArmour(int armour) {
+        this.armour = Math.max(0, armour);
+    }
+
     @Override
     public boolean isAlive() {
         return this.life > 0;
     }
 
     /**
-     * Executes an attack against an opponent and returns a log string.
+     * Core attack logic. 
+     * Damage is calculated as: Power - Effective Armor (capped at 0).
      */
     @Override
     public String attack(Fightable opponent) {
         int power = this.calculateAttackPower(opponent);
         int armourEffective = opponent.getArmour();
+
+        // Specific rule: Orcs reduce opponent's armor by 10% for the current turn
         if (this.reducesOpponentArmour()) {
             armourEffective -= (int) (armourEffective * ORC_ARMOUR_REDUCTION);
         }
-        int damage = Math.max(0, power - armourEffective);
 
+        int damage = Math.max(0, power - armourEffective);
         opponent.takeDamage(damage);
 
         return String.format(
@@ -78,5 +89,4 @@ public abstract class Character implements Fightable {
                 this.name, power, armourEffective, damage, opponent.getName(), opponent.getLife()
         );
     }
-
 }

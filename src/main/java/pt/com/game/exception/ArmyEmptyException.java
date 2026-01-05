@@ -1,7 +1,8 @@
 package pt.com.game.exception;
 
 /**
- * Exception thrown when trying to start a battle with empty armies.
+ * Thrown when an operation is attempted on an army with no members,
+ * such as starting a battle or retrieving a character.
  */
 public class ArmyEmptyException extends RuntimeException {
     public ArmyEmptyException(String message) {

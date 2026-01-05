@@ -5,8 +5,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Integration tests for Battle flow.
- * Validates that battles end correctly depending on army composition.
+ * Integration tests for the Battle engine.
+ * Ensures the simulation loop correctly identifies winners and terminates
+ * when an army is defeated.
  */
 class BattleFlowTest {
 
