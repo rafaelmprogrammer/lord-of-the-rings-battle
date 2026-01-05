@@ -72,18 +72,20 @@ public class Battle {
 
             if (hero == null || beast == null) continue;
 
+            //Garantir que ambos estão vivos para começar o duelo do turno
+            if (!hero.isAlive() || !beast.isAlive()) continue;
+
             log.addEntry("\nCollision: " + hero.getName() + " vs " + beast.getName());
 
-            if (heroesAttackFirst) {
-                log.addEntry(hero.attack(beast));
-                if (beast.isAlive()) {
-                    log.addEntry(beast.attack(hero));
-                }
-            } else {
+            // Exemplo simplificado: Heróis atacam sempre primeiro
+            log.addEntry("[Hero Attack]");
+            log.addEntry(hero.attack(beast));
+            
+            if (beast.isAlive()) {
+                log.addEntry("[Beast Counter-Attack]");
                 log.addEntry(beast.attack(hero));
-                if (hero.isAlive()) {
-                    log.addEntry(hero.attack(beast));
-                }
+            } else {
+                log.addEntry(beast.getName() + " was defeated and cannot counter-attack!");
             }
         }
     }
