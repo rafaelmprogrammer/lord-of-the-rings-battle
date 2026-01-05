@@ -14,7 +14,6 @@ public class Battle {
     private final Army heroes;
     private final Army beasts;
     private int shift;
-    private Boolean heroesAttackFirst = null; // initiative decided once at start
     private final BattleLog log = new BattleLog();
 
     public Battle(Army heroes, Army beasts) {
@@ -52,20 +51,6 @@ public class Battle {
     private void executeShift() {
         int numDuels = Math.min(heroes.getSize(), beasts.getSize());
 
-        // Initiative decided only once at the start of battle
-        if (heroesAttackFirst == null) {
-            int hInit = Dice.roll(20);
-            int bInit = Dice.roll(20);
-
-            log.addEntry(String.format("Initial Initiative: Heroes (%d) vs Beasts (%d)", hInit, bInit));
-
-            heroesAttackFirst = (hInit >= bInit);
-
-            log.addEntry(heroesAttackFirst
-                    ? "Heroes won the initiative for the entire battle!"
-                    : "Beasts won the initiative for the entire battle!");
-        }
-
         for (int i = 0; i < numDuels; i++) {
             Fightable hero = heroes.getCharacter(i);
             Fightable beast = beasts.getCharacter(i);
@@ -75,12 +60,13 @@ public class Battle {
             //Garantir que ambos estão vivos para começar o duelo do turno
             if (!hero.isAlive() || !beast.isAlive()) continue;
 
-            log.addEntry("\nCollision: " + hero.getName() + " vs " + beast.getName());
+            log.addEntry("\nDuel " + (i + 1) + ": " + hero.getName() + " vs " + beast.getName());
 
-            // Exemplo simplificado: Heróis atacam sempre primeiro
+            //Heroes always attack first
             log.addEntry("[Hero Attack]");
             log.addEntry(hero.attack(beast));
-            
+
+            //Beasts only counter-attacks if still alive
             if (beast.isAlive()) {
                 log.addEntry("[Beast Counter-Attack]");
                 log.addEntry(beast.attack(hero));
