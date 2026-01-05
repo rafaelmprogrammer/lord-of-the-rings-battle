@@ -2,7 +2,7 @@ package pt.com.game.model;
 
 import lombok.Getter;
 import pt.com.game.exception.BattleException;
-import pt.com.game.util.Dice;
+
 
 /**
  * Battle class.
