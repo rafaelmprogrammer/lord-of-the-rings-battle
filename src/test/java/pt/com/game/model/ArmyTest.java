@@ -49,6 +49,8 @@ class ArmyTest {
         assertEquals(1, army.getSize());
         assertEquals("H2", army.getCharacter(0).getName());
     }
+
+    @Test
     void testHaveSurvivors() {
         Army army = new Army();
         assertFalse(army.haveSurvivors(), "Empty army should report no survivors.");
