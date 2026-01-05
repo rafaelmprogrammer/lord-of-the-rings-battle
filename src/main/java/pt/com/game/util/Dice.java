@@ -1,17 +1,21 @@
 package pt.com.game.util;
 
-import java.util.Random;
-
 /**
  * Utility class for dice rolls.
  */
 public class Dice {
-    private static final Random random = new Random();
 
+    /**
+     * Rolls a single die between 0 and sides (inclusive).
+     * Uses Math.random() as per professor requirements.
+     */
     public static int roll(int sides) {
-        return random.nextInt(sides + 1); // 0 até sides
+        return (int) (Math.random() * (sides + 1));
     }
 
+    /**
+     * Rolls two dice and returns the highest value.
+     */
     public static int rollTwoAndTakeMax(int sides) {
         return Math.max(roll(sides), roll(sides));
     }
