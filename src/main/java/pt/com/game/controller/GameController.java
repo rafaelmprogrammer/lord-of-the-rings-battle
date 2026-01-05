@@ -15,8 +15,10 @@ public class GameController {
     private static GameController instance;
 
     // Armies are the "source of truth" of the game
-    @Getter private final Army heroes;
-    @Getter private final Army beasts;
+    @Getter
+    private final Army heroes;
+    @Getter
+    private final Army beasts;
 
     // Private constructor to enforce Singleton
     private GameController() {
@@ -34,39 +36,55 @@ public class GameController {
         return instance;
     }
 
-    /** Validates and adds a Hero to the army. */
-    public void addHero(String name, int health, int armor, CharacterType type) {
-        if (name == null || name.trim().isEmpty() || health <= 0 || armor < 0) {
-            throw new InvalidCharacterStatsException("Invalid hero stats: " + name);
-        }
+    /**
+     * Validates and adds a Hero to the army.
+     */
+    public void addHero(String name, int life, int armor, CharacterType type) {
+        validateStats(name, life, armor);
+        heroes.addCharacter(createHero(name, life, armor, type));
+    }
 
-        switch (type) {
-            case ELF -> heroes.addCharacter(new Elf(name, health, armor));
-            case HUMAN -> heroes.addCharacter(new Human(name, health, armor));
-            case HOBBIT -> heroes.addCharacter(new Hobbit(name, health, armor));
+    /**
+     * Validates and adds a Beast to the army.
+     */
+    public void addBeast(String name, int life, int armor, CharacterType type) {
+        validateStats(name, life, armor);
+        beasts.addCharacter(createBeast(name, life, armor, type));
+    }
+
+    private void validateStats(String name, int life, int armor) {
+        if (name == null || name.trim().isEmpty() || life <= 0 || armor < 0) {
+            throw new InvalidCharacterStatsException("Invalid character stats: " + name);
+        }
+    }
+
+    private Fightable createHero(String name, int life, int armor, CharacterType type) {
+        return switch (type) {
+            case ELF -> new Elf(name, life, armor);
+            case HUMAN -> new Human(name, life, armor);
+            case HOBBIT -> new Hobbit(name, life, armor);
             default -> throw new InvalidCharacterStatsException("Unsupported hero type: " + type);
-        }
+        };
     }
 
-    /** Validates and adds a Beast to the army. */
-    public void addBeast(String name, int health, int armor, CharacterType type) {
-        if (name == null || name.trim().isEmpty() || health <= 0 || armor < 0) {
-            throw new InvalidCharacterStatsException("Invalid beast stats: " + name);
-        }
-
-        switch (type) {
-            case ORC -> beasts.addCharacter(new Orc(name, health, armor));
-            case TROLL -> beasts.addCharacter(new Troll(name, health, armor));
+    private Fightable createBeast(String name, int life, int armor, CharacterType type) {
+        return switch (type) {
+            case ORC -> new Orc(name, life, armor);
+            case TROLL -> new Troll(name, life, armor);
             default -> throw new InvalidCharacterStatsException("Unsupported beast type: " + type);
-        }
+        };
     }
 
-    /** Checks if both armies have survivors and the battle can start. */
+    /**
+     * Checks if both armies have survivors and the battle can start.
+     */
     public boolean canStartBattle() {
         return heroes.haveSurvivors() && beasts.haveSurvivors();
     }
 
-    /** Method for GUI and Console. Captures the battle log or returns error. */
+    /**
+     * Method for GUI and Console. Captures the battle log or returns error.
+     */
     public String startBattleAndReturnLog() {
         try {
             Battle battle = new Battle(this.heroes, this.beasts);
@@ -75,13 +93,5 @@ public class GameController {
         } catch (BattleException ex) {
             return "Battle Error: " + ex.getMessage();
         }
-    }
-
-    public Army getHeroes() {
-        return heroes;
-    }
-
-    public Army getBeasts() {
-        return beasts;
     }
 }
