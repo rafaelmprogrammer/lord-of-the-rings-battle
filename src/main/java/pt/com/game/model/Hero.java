@@ -22,16 +22,6 @@ public abstract class Hero extends Character {
     @Override
     public int calculateAttackPower(Fightable opponent) {
         // Roll two dice between 0 and HERO_DICE_MAX
-        int power = Dice.rollTwoAndTakeMax(HERO_DICE_MAX);
-
-        // Apply special rules depending on subclass
-        if (this instanceof Elf && opponent instanceof Orc) {
-            power += ELF_BONUS;
-        }
-        if (this instanceof Hobbit && opponent instanceof Troll) {
-            power += HOBBIT_PENALTY; // penalty is negative
-        }
-
-        return power;
+        return Dice.rollTwoAndTakeMax(HERO_DICE_MAX);
     }
 }

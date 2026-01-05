@@ -12,8 +12,8 @@ public class Elf extends Hero {
 
     @Override
     public int calculateAttackPower(Fightable opponent) {
-        // Base attack power from Hero (rolls two dice 0–100)
-        return super.calculateAttackPower(opponent);
-        // Special rule (+10 vs Orc) já está tratado em Hero
+        int power = super.calculateAttackPower(opponent);
+        if (opponent instanceof Orc) power += ELF_BONUS;
+        return power;
     }
 }
