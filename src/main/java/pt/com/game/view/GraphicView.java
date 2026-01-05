@@ -167,6 +167,9 @@ public class GraphicView extends Application {
         TextField hpField = new TextField();
         hpField.setPromptText("Life (HP)");
 
+        TextField armorField = new TextField();
+        hpField.setPromptText("Armor");
+
         ComboBox<String> raceCombo = new ComboBox<>();
         raceCombo.getItems().addAll(races);
         raceCombo.getSelectionModel().selectFirst();
@@ -185,25 +188,27 @@ public class GraphicView extends Application {
 
             try {
                 int hp = Integer.parseInt(hpField.getText());
+                int armor = Integer.parseInt(armorField.getText());
                 CharacterType type = CharacterType.valueOf(race.toUpperCase());
 
                 if (title.equals("HEROES")) {
-                    controller.addHero(name, hp, 30, type);
+                    controller.addHero(name, hp, armor, type);
                 } else {
-                    controller.addBeast(name, hp, 30, type);
+                    controller.addBeast(name, hp, armor, type);
                 }
 
                 appendColoredText("New recruit: " + name + " (" + race + ") joined\n", Color.BLUE, false);
                 nameField.clear();
                 hpField.clear();
+                armorField.clear();
             } catch (NumberFormatException ex) {
-                new Alert(Alert.AlertType.ERROR, "Invalid HP!").show();
+                new Alert(Alert.AlertType.ERROR, "Invalid HP or Armor!").show();
             } catch (InvalidCharacterStatsException ex) {
                 new Alert(Alert.AlertType.ERROR, ex.getMessage()).show();
             }
         });
 
-        panel.getChildren().addAll(lblTitle, nameField, hpField, raceCombo, addBtn);
+        panel.getChildren().addAll(lblTitle, nameField, hpField, armorField, raceCombo, addBtn);
         return panel;
     }
 }
