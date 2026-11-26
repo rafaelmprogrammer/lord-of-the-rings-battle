@@ -14,6 +14,13 @@ public class GameController {
     // Singleton instance
     private static GameController instance;
 
+    /**
+     * Armour must stay below the opponent's highest roll, otherwise
+     * that character can never be damaged and the battle cannot end.
+     */
+    public static final int MAX_HERO_ARMOUR = Beast.BEAST_DICE_MAX - 1;
+    public static final int MAX_BEAST_ARMOUR = Hero.HERO_DICE_MAX - 1;
+
     // Armies are the "source of truth" of the game
     @Getter
     private final Army heroes;
@@ -39,40 +46,54 @@ public class GameController {
     /**
      * Validates and adds a Hero to the army.
      */
-    public void addHero(String name, int life, int armor, CharacterType type) {
-        validateStats(name, life, armor);
-        heroes.addCharacter(createHero(name, life, armor, type));
+    public void addHero(String name, int life, int armour, CharacterType type) {
+        validateStats(name, life, armour, MAX_HERO_ARMOUR);
+        heroes.addCharacter(createHero(name, life, armour, type));
     }
 
     /**
      * Validates and adds a Beast to the army.
      */
-    public void addBeast(String name, int life, int armor, CharacterType type) {
-        validateStats(name, life, armor);
-        beasts.addCharacter(createBeast(name, life, armor, type));
+    public void addBeast(String name, int life, int armour, CharacterType type) {
+        validateStats(name, life, armour, MAX_BEAST_ARMOUR);
+        beasts.addCharacter(createBeast(name, life, armour, type));
     }
 
-    private void validateStats(String name, int life, int armor) {
-        if (name == null || name.trim().isEmpty() || life <= 0 || armor < 0) {
-            throw new InvalidCharacterStatsException("Invalid character stats: " + name);
+    private void validateStats(String name, int life, int armour, int maxArmour) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new InvalidCharacterStatsException("The name cannot be empty.");
+        }
+        if (life <= 0) {
+            throw new InvalidCharacterStatsException("Life (HP) must be greater than 0.");
+        }
+        if (armour < 0 || armour > maxArmour) {
+            throw new InvalidCharacterStatsException("Armour must be between 0 and " + maxArmour + ".");
         }
     }
 
-    private Fightable createHero(String name, int life, int armor, CharacterType type) {
+    private Fightable createHero(String name, int life, int armour, CharacterType type) {
         return switch (type) {
-            case ELF -> new Elf(name, life, armor);
-            case HUMAN -> new Human(name, life, armor);
-            case HOBBIT -> new Hobbit(name, life, armor);
+            case ELF -> new Elf(name, life, armour);
+            case HUMAN -> new Human(name, life, armour);
+            case HOBBIT -> new Hobbit(name, life, armour);
             default -> throw new InvalidCharacterStatsException("Unsupported hero type: " + type);
         };
     }
 
-    private Fightable createBeast(String name, int life, int armor, CharacterType type) {
+    private Fightable createBeast(String name, int life, int armour, CharacterType type) {
         return switch (type) {
-            case ORC -> new Orc(name, life, armor);
-            case TROLL -> new Troll(name, life, armor);
+            case ORC -> new Orc(name, life, armour);
+            case TROLL -> new Troll(name, life, armour);
             default -> throw new InvalidCharacterStatsException("Unsupported beast type: " + type);
         };
+    }
+
+    /**
+     * Empties both armies, so the player can recruit for a new battle.
+     */
+    public void resetArmies() {
+        heroes.clear();
+        beasts.clear();
     }
 
     /**

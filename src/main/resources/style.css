@@ -16,6 +16,10 @@
     -fx-font-size: 14px;
 }
 
+.panel .label{
+    -fx-text-fill: #5d4037;
+}
+
 /* Text areas: parchment style */
 .text-area {
     -fx-control-inner-background: #fdf5e6;
@@ -24,6 +28,7 @@
     -fx-text-fill: #2c1e14;
     -fx-border-color: #d4af37;
     -fx-border-radius: 4;
+    -fx-background-radius: 4;
 }
 
 /* Buttons: leather with golden border */
@@ -32,8 +37,21 @@
     -fx-text-fill: white;
     -fx-border-color: #d4af37;
     -fx-border-radius: 4;
+    -fx-background-radius: 4;
     -fx-font-weight: bold;
     -fx-padding: 6 12 6 12;
+}
+
+/* Keyboard focus: strong, high-contrast outline (WCAG 2.4.7 Focus Visible) */
+.button:focused {
+    -fx-border-color: #ffd54f;
+    -fx-border-width: 3;
+}
+
+/* Mouse hover: subtler cue, kept distinct from keyboard focus */
+.button:hover {
+    -fx-background-color: #6d4c41;
+    -fx-cursor: hand;
 }
 
 /* Titles: larger golden text */
@@ -42,12 +60,80 @@
     -fx-font-size: 20px;
     -fx-font-weight: bold;
     -fx-font-family: "Georgia", "Serif";
+    -fx-padding: 0 0 15 0;
 }
 
 /* Panels: subtle parchment background */
 .panel {
     -fx-background-color: #fdf5e6;
     -fx-border-color: #d4af37;
-    -fx-border-radius: 5;
     -fx-padding: 10;
+}
+
+/* Start battle button: darker green so white text reaches 5.09:1 */
+.fight-button {
+    -fx-background-color: #1e7e46;
+    -fx-font-size: 16px;
+}
+
+/* Hover goes darker (6.56:1), never lighter, to keep the contrast */
+.fight-button:hover {
+    -fx-background-color: #176b3a;
+}
+
+/* Check box text sits on the dark background: gold like the other labels (7.66:1) */
+.check-box {
+    -fx-text-fill: #d4af37;
+}
+
+/* Army panel titles (colour comes from ".panel .label") */
+.panel-title {
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4 0;
+}
+
+/* Final result: plain-language outcome under the controls */
+.result-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8 4 8;
+}
+
+/* The result label receives focus so screen readers announce it */
+.result-label:focused {
+    -fx-border-color: #ffd54f;
+    -fx-border-width: 2;
+}
+
+/*
+  Dialogs (help, errors): plain black on white for maximum readability.
+  Dialogs with an owner inherit this stylesheet, so the dark theme is reset here.
+*/
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: #f2f2f2;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: black;
+}
+
+.dialog-pane .button {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: black;
+    -fx-border-width: 1;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #e6e6e6;
+}
+
+/* Thick black outline: visible focus against the white background */
+.dialog-pane .button:focused {
+    -fx-border-color: black;
+    -fx-border-width: 1;
 }

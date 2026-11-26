@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Validates data integrity and boundary conditions for character attributes,
- * ensuring values like HP and Armor never reach invalid states.
+ * ensuring values like HP and Armour never reach invalid states.
  */
 class CharacterIntegrityTest {
 
@@ -20,12 +20,12 @@ class CharacterIntegrityTest {
     }
 
     @Test
-    void testArmorReductionBoundary() {
+    void testArmourReductionBoundary() {
         Orc orc = new Orc("Orc", 100, 10);
         Human target = new Human("Target", 100, 0);
 
         orc.attack(target);
-        assertEquals(0, target.getArmour(), "Armor reduction of 10% from zero should remain zero.");
+        assertEquals(0, target.getArmour(), "Armour reduction of 10% from zero should remain zero.");
     }
 
     @Test
@@ -38,11 +38,11 @@ class CharacterIntegrityTest {
     }
 
     @Test
-    void testArmorCannotBeNegative() {
+    void testArmourCannotBeNegative() {
         Human target = new Human("Target", 100, 5);
         target.setArmour(-50); // Force invalid value
 
-        assertTrue(target.getArmour() >= 0, "Armor should never be negative.");
+        assertTrue(target.getArmour() >= 0, "Armour should never be negative.");
     }
 
     @Test

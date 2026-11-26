@@ -33,25 +33,25 @@ class CharacterTest {
     }
 
     @Test
-    void testOrcArmorReductionIsTemporary() {
+    void testOrcArmourReductionIsTemporary() {
         Orc orc = new Orc("Lurtz", 200, 60);
         Human human = new Human("Aragorn", 150, 50);
 
         orc.attack(human);
         assertEquals(50, human.getArmour(),
-                "Target's armor must remain unchanged after an Orc attack (temporary effect).");
+                "Target's armour must remain unchanged after an Orc attack (temporary effect).");
     }
 
     @Test
-    void testOrcAttackAppliesArmorReductionInCalculationOnly() {
+    void testOrcAttackAppliesArmourReductionInCalculationOnly() {
         Orc orc = new Orc("Orc", 100, 20);
         Human target = new Human("Boromir", 100, 40);
 
         int power = orc.calculateAttackPower(target);
         assertTrue(power >= 0 && power <= 90,
-                "Orc attack should apply 10% armor reduction only in calculation, not permanently.");
+                "Orc attack should apply 10% armour reduction only in calculation, not permanently.");
         assertEquals(40, target.getArmour(),
-                "Target's armor should remain unchanged after calculation.");
+                "Target's armour should remain unchanged after calculation.");
     }
 
     // 2. DAMAGE & LIFE LOGIC TESTS
@@ -68,7 +68,7 @@ class CharacterTest {
     }
 
     @Test
-    void testNoDamageWhenPowerIsLowerThanArmor() {
+    void testNoDamageWhenPowerIsLowerThanArmour() {
         Troll troll = new Troll("Troll", 100, 100);
         troll.takeDamage(0);
         assertEquals(100, troll.getLife(), "Zero damage should not change health.");

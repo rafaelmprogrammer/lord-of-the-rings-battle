@@ -18,20 +18,13 @@ class GameControllerTest {
     @BeforeEach
     void setUp() {
         controller = GameController.getInstance();
-        // Limpar exércitos para isolar os testes
-        controller.getHeroes().cleanDead();
-        controller.getBeasts().cleanDead();
-
-        // Manual cleanup of the Singleton state to ensure test isolation
-        controller.getHeroes().getMembers().forEach(h -> h.takeDamage(9999));
-        controller.getBeasts().getMembers().forEach(b -> b.takeDamage(9999));
-        controller.getHeroes().cleanDead();
-        controller.getBeasts().cleanDead();
+        // The Singleton keeps state between tests, so start each test with empty armies
+        controller.resetArmies();
     }
 
     @Test
     void testValidateAndAddHeroWithInvalidData() {
-        // Business rule: Health must be positive and armor non-negative
+        // Business rule: Health must be positive and armour non-negative
         assertThrows(InvalidCharacterStatsException.class, () -> controller.addHero("Invalid", -10, 20, CharacterType.ELF));
 
         // Test: Empty name should throw an exception
@@ -44,5 +37,26 @@ class GameControllerTest {
         controller.addBeast("Lurtz", 200, 60, CharacterType.ORC);
 
         assertTrue(controller.canStartBattle(), "Battle should start when both armies have survivors.");
+    }
+
+    @Test
+    void testArmourAboveTheOpponentsMaxRollIsRejected() {
+        // A hero with armour 90+ could never be hurt by a beast (max roll 90)
+        assertThrows(InvalidCharacterStatsException.class,
+                () -> controller.addHero("Tank", 100, GameController.MAX_HERO_ARMOUR + 1, CharacterType.HUMAN));
+        assertThrows(InvalidCharacterStatsException.class,
+                () -> controller.addBeast("Wall", 100, GameController.MAX_BEAST_ARMOUR + 1, CharacterType.TROLL));
+    }
+
+    @Test
+    void testResetArmiesEmptiesBothArmies() {
+        controller.addHero("Frodo", 80, 10, CharacterType.HOBBIT);
+        controller.addBeast("Uruk", 120, 40, CharacterType.ORC);
+
+        controller.resetArmies();
+
+        assertTrue(controller.getHeroes().isEmpty(), "Heroes should be empty after a reset.");
+        assertTrue(controller.getBeasts().isEmpty(), "Beasts should be empty after a reset.");
+        assertFalse(controller.canStartBattle(), "A battle cannot start with empty armies.");
     }
 }

@@ -2,7 +2,7 @@ package pt.com.game.model;
 
 /**
  * Enumeration of all available character races in the game.
- * Used by the Factory and Controller to instantiate the correct subclasses.
+ * Used by the GameController to create the matching subclass.
  */
 public enum CharacterType {
     ELF,

@@ -1,24 +1,20 @@
 package pt.com.game.model;
 
 import lombok.Getter;
-import lombok.Setter;
 import pt.com.game.exception.InvalidCharacterStatsException;
 
 /**
  * Abstract base for all characters, providing common logic for life management,
- * armor checks, and the core attack workflow.
+ * armour checks, and the core attack workflow.
  */
 @Getter
-@Setter
 public abstract class Character implements Fightable {
     private String name;
     private int life;
     private int armour;
 
-    // Constants to avoid magic numbers
-    protected static final int ELF_BONUS = 10;
-    protected static final int HOBBIT_PENALTY = -5;
-    protected static final double ORC_ARMOUR_REDUCTION = 0.1;
+    /** Share of the target's armour that an Orc ignores during its attack. */
+    private static final double ORC_ARMOUR_REDUCTION = 0.1;
 
     public Character(String name, int life, int armour) {
         if (life < 0 || armour < 0) {
@@ -36,7 +32,7 @@ public abstract class Character implements Fightable {
     public abstract int calculateAttackPower(Fightable opponent);
 
     /**
-     * Default: characters do not reduce opponent armor.
+     * Default: characters do not reduce opponent armour.
      * Orcs override this to apply reduction.
      */
     public boolean reducesOpponentArmour() {
@@ -55,8 +51,8 @@ public abstract class Character implements Fightable {
     }
 
     /**
-     * Manual setter to ensure armor is never negative.
-     * Overrides Lombok's default setter.
+     * The only setter: armour can change, but never below zero.
+     * Name and life have no setters, so they only change through the game rules.
      */
     public void setArmour(int armour) {
         this.armour = Math.max(0, armour);
@@ -69,14 +65,14 @@ public abstract class Character implements Fightable {
 
     /**
      * Core attack logic. 
-     * Damage is calculated as: Power - Effective Armor (capped at 0).
+     * Damage is calculated as: Power - Effective Armour (capped at 0).
      */
     @Override
     public String attack(Fightable opponent) {
         int power = this.calculateAttackPower(opponent);
         int armourEffective = opponent.getArmour();
 
-        // Specific rule: Orcs reduce opponent's armor by 10% for the current turn
+        // Specific rule: Orcs ignore 10% of the opponent's armour, for this attack only
         if (this.reducesOpponentArmour()) {
             armourEffective -= (int) (armourEffective * ORC_ARMOUR_REDUCTION);
         }

@@ -11,7 +11,7 @@ public class Orc extends Beast {
 
     @Override
     public boolean reducesOpponentArmour() {
-        // Requirement: Orcs reduce opponent armor by 10% (temporary effect)
+        // Requirement: Orcs reduce opponent armour by 10% (temporary effect)
         return true;
     }
 }

@@ -4,7 +4,11 @@ package pt.com.game.util;
  * Global utility for randomized dice rolls.
  * Uses Math.random() as specified in the project requirements.
  */
-public class Dice {
+public final class Dice {
+
+    private Dice() {
+        // Utility class: no instances
+    }
 
     /**
      * Rolls a die with a specified number of sides.

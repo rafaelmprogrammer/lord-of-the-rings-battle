@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Thread-safe container for battle events.
- * Allows decoupled logging between the engine and the UI.
+ * Ordered list of battle events (not thread-safe: the battle runs on one thread).
+ * Keeps the engine free of any UI code: each view decides how to show the text.
  */
 public class BattleLog {
     private final List<String> entries = new ArrayList<>();

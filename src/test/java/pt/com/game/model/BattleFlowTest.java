@@ -42,6 +42,22 @@ class BattleFlowTest {
     }
 
     @Test
+    void testBattleWhereNobodyCanBeHurtEndsAsDrawAtTheRoundLimit() {
+        Army heroes = new Army();
+        Army beasts = new Army();
+
+        // Armour above every possible roll: no damage is ever dealt
+        heroes.addCharacter(new Human("Iron Man", 100, 500));
+        beasts.addCharacter(new Troll("Stone Troll", 100, 500));
+
+        Battle battle = new Battle(heroes, beasts);
+        BattleResult result = battle.executeCompleteBattle();
+
+        assertEquals(BattleResult.DRAW, result, "An unwinnable battle must end as a draw.");
+        assertEquals(Battle.MAX_ROUNDS + 1, battle.getRound(), "The battle must stop at the round limit.");
+    }
+
+    @Test
     void testBattleWithEqualStrengthArmies() {
         Army heroes = new Army();
         Army beasts = new Army();

@@ -8,6 +8,10 @@ import pt.com.game.view.ConsoleView;
  * Entry point for the Terminal/Console mode.
  */
 public class App {
+
+    /** Pause between log lines, so the player can read each one in the terminal. */
+    private static final int LINE_DELAY_MS = 900;
+
     public static void main(String[] args) {
         GameController controller = GameController.getInstance();
         ConsoleView view = new ConsoleView();
@@ -28,10 +32,14 @@ public class App {
 
             for (String line : lines) {
                 view.displayColoredLogLine(line);
+                if (line.isBlank()) {
+                    continue; // empty lines are only spacing: no need to wait
+                }
                 try {
-                    Thread.sleep(150);
+                    Thread.sleep(LINE_DELAY_MS);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
+                    break;
                 }
             }
 

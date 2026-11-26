@@ -24,7 +24,7 @@ public interface Fightable {
     String attack(Fightable opponent);
 
     /**
-     * Calculates the raw offensive power before considering armor.
+     * Calculates the raw offensive power before considering armour.
      * @param opponent The target (relevant for specific race bonuses).
      * @return The calculated attack power.
      */

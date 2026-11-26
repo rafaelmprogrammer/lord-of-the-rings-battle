@@ -9,13 +9,11 @@ module pt.com.game {
     requires javafx.base;
     requires static lombok;
 
-    // Allows JavaFX to access private and protected members
-    opens pt.com.game.view to javafx.graphics, javafx.base;
-    opens pt.com.game.controller to javafx.base;
-    opens pt.com.game.model to javafx.base; // útil se usares bindings ou FXML
+    // JavaFX creates the Application classes (Launcher, GraphicView) by reflection
+    opens pt.com.game.view to javafx.graphics;
     opens pt.com.game to javafx.graphics;
 
-    // Exports only the necessary classes for other modules to use
+    // Packages visible to other modules
     exports pt.com.game;
     exports pt.com.game.controller;
     exports pt.com.game.view;

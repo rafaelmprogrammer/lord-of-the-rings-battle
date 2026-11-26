@@ -5,6 +5,8 @@ package pt.com.game.model;
  */
 public class Elf extends Hero {
 
+    private static final int ORC_BONUS = 10;
+
     public Elf(String name, int life, int armour) {
         super(name, life, armour);
     }
@@ -13,7 +15,7 @@ public class Elf extends Hero {
     public int calculateAttackPower(Fightable opponent) {
         int power = super.calculateAttackPower(opponent);
         // Requirement: Elves gain +10 power when fighting Orcs
-        if (opponent instanceof Orc) power += ELF_BONUS;
+        if (opponent instanceof Orc) power += ORC_BONUS;
         return power;
     }
 }

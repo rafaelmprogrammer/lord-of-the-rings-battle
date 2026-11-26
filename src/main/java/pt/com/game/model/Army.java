@@ -39,6 +39,13 @@ public class Army {
     }
 
     /**
+     * Removes every member, so a new battle can start from an empty army.
+     */
+    public void clear() {
+        members.clear();
+    }
+
+    /**
      * Returns the current size of the army.
      */
     public int getSize() {
@@ -57,7 +64,7 @@ public class Army {
         if (members.isEmpty()) {
             throw new ArmyEmptyException("Cannot get character from empty army");
         }
-        return members.get(index); // IndexOutOfBoundsException é lançado automaticamente se inválido
+        return members.get(index); // throws IndexOutOfBoundsException if the index is invalid
     }
 
     /**
