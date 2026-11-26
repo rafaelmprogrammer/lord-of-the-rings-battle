@@ -42,3 +42,5 @@ target/
 
 # Windows
 Thumbs.db
+# IntelliJ compiler output
+out/
