@@ -12,7 +12,7 @@
 
     <groupId>pt.com.game</groupId>
     <artifactId>lord-of-the-rings-battle</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>lord-of-the-rings-battle</name>

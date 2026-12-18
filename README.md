@@ -106,7 +106,11 @@ The graphic mode follows **WCAG 2.2** principles, adapted to a desktop app:
 1. Open the [latest release](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/releases/latest) and download `LOTR-Battle-<version>-windows.zip`.
 2. Unzip it and run `LOTR Battle.exe`. Java is bundled inside, so nothing else has to be installed.
 
-Windows may show a SmartScreen warning because the app is not signed: choose **More info › Run anyway**.
+The app is not code-signed, so Windows may warn you:
+
+* **SmartScreen warning:** choose **More info › Run anyway**.
+* **Blocked with no option to run** (Smart App Control): double-click `Play LOTR Battle.bat` in the same folder. It starts the game with the Java runtime bundled inside, which is signed.
+* If Windows still blocks it, right-click the `.zip` › **Properties** › tick **Unblock** › **OK**, and extract it again.
 
 ### From the source code
 

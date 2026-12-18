@@ -48,7 +48,13 @@ jobs:
             --module-path "target/libs;target/lord-of-the-rings-battle-$VERSION.jar" \
             --module pt.com.game/pt.com.game.Launcher \
             --win-console \
+            --jlink-options "--strip-debug --no-man-pages --no-header-files" \
             --dest dist
+          # Plan B for PCs that block unsigned apps (Smart App Control):
+          # start the game with the signed Java runtime bundled inside the folder.
+          printf '@echo off\r\ncd /d "%%~dp0"\r\n"runtime\\bin\\java.exe" -m pt.com.game/pt.com.game.Launcher\r\n' > "dist/LOTR Battle/Play LOTR Battle.bat"
+          cat "dist/LOTR Battle/Play LOTR Battle.bat"
+          ls "dist/LOTR Battle/runtime/bin" | head -20
 
       - name: Zip the app
         shell: pwsh
