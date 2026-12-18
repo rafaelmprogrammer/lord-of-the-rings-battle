@@ -3,6 +3,8 @@
 [![Build and test](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/actions/workflows/build.yml/badge.svg)](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/actions/workflows/build.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
+[![Latest release](https://img.shields.io/github/v/release/rafaelmprogrammer/lord-of-the-rings-battle)](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A turn-based battle simulator set in J. R. R. Tolkien's Middle-earth, built as the final project of the **Java Programming (OCP certification)** course at Tokio School. Two armies, Heroes and Beasts, fight duel by duel following racial rules and dice mechanics. It runs as a desktop app (JavaFX) or in the terminal.
 
@@ -99,6 +101,15 @@ The graphic mode follows **WCAG 2.2** principles, adapted to a desktop app:
 
 ## 💻 How to Run
 
+### Download and play (Windows, no Java needed)
+
+1. Open the [latest release](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/releases/latest) and download `LOTR-Battle-<version>-windows.zip`.
+2. Unzip it and run `LOTR Battle.exe`. Java is bundled inside, so nothing else has to be installed.
+
+Windows may show a SmartScreen warning because the app is not signed: choose **More info › Run anyway**.
+
+### From the source code
+
 You only need **Java 21**. The Maven Wrapper downloads the right Maven version on first use.
 
 ```bash
@@ -129,6 +140,7 @@ When the game starts, a small window asks which mode to play. Both modes use the
 ```text
 lord-of-the-rings-battle/
 ├── .github/workflows/build.yml   # Runs the tests on every push
+├── .github/workflows/release.yml # Builds the Windows app for each release
 ├── docs/screenshots/             # Images used in this README
 ├── src/
 │   ├── main/
@@ -184,7 +196,11 @@ lord-of-the-rings-battle/
 
 ### Code and Delivery
 1.  **Replace the Singleton with dependency injection**, to make testing easier.
-2.  **Windows installer** with `jpackage`.
+2.  **Signed Windows installer** (`.msi`) and builds for macOS and Linux. A portable Windows version is already published on every release.
+
+## 📄 License
+
+The code is released under the [MIT License](LICENSE). The Middle-earth names belong to the Tolkien Estate and are used here only in a non-commercial study project.
 
 ## 👥 Credits
 
