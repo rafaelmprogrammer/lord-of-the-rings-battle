@@ -8,7 +8,9 @@
 
 A turn-based battle simulator set in J. R. R. Tolkien's Middle-earth, built as the final project of the **Java Programming (OCP certification)** course at Tokio School. Two armies, Heroes and Beasts, fight duel by duel following racial rules and dice mechanics. It runs as a desktop app (JavaFX) or in the terminal.
 
-![Armies recruited and ready for battle](docs/screenshots/1-armies.png)
+![Demo: choose a mode, recruit both armies, run the battle with reduced motion, read the result and open the keyboard shortcuts](docs/lotr-demo.gif)
+
+*A 40-second tour. [Watch it in full quality (MP4)](docs/lotr-demo.mp4).*
 
 ## 🚀 Key Features
 
@@ -20,9 +22,13 @@ A turn-based battle simulator set in J. R. R. Tolkien's Middle-earth, built as t
 
 ## 📸 Screenshots
 
-| Battle in progress | Result |
+| Mode selector | Armies recruited |
 |---|---|
-| ![Battle log with hero strikes in green and beast strikes in red](docs/screenshots/2-battle.png) | ![Final rounds and the result "the Heroes won"](docs/screenshots/3-result.png) |
+| ![Start-up window asking whether to play in Graphic Mode or Console Mode](docs/screenshots/0-mode-selector.png) | ![Heroes and beasts recruited, listed in the battle log](docs/screenshots/1-armies.png) |
+| **Battle in progress** | **Result** |
+| ![Battle log with hero strikes in green and beast strikes in red, Reduce motion on](docs/screenshots/2-battle.png) | ![End of the battle with the result written in words: the Heroes won](docs/screenshots/3-result.png) |
+| **Keyboard shortcuts (F1)** | |
+| ![Help dialog listing every keyboard shortcut](docs/screenshots/4-keyboard-shortcuts.png) | |
 
 ## 💻 Tech Stack
 
@@ -109,8 +115,8 @@ The graphic mode follows **WCAG 2.2** principles, adapted to a desktop app:
 The app is not code-signed, so Windows may warn you:
 
 * **SmartScreen warning:** choose **More info › Run anyway**.
-* **Blocked with no option to run** (Smart App Control): double-click `Play LOTR Battle.bat` in the same folder. It starts the game with the Java runtime bundled inside, which is signed.
-* If Windows still blocks it, right-click the `.zip` › **Properties** › tick **Unblock** › **OK**, and extract it again.
+* **Still blocked:** right-click the `.zip` › **Properties** › tick **Unblock** › **OK**, extract it again and try `LOTR Battle.exe` or `Play LOTR Battle.bat`.
+* **Smart App Control turned on (Windows 11):** it blocks every unsigned app and offers no way to run it. Use the source code instead (below); code signing is on the list of future improvements.
 
 ### From the source code
 
