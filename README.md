@@ -4,7 +4,7 @@
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
 [![Latest release](https://img.shields.io/github/v/release/rafaelmprogrammer/lord-of-the-rings-battle)](https://github.com/rafaelmprogrammer/lord-of-the-rings-battle/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-lightgrey.svg)](LICENSE)
 
 A turn-based battle simulator set in J. R. R. Tolkien's Middle-earth, built as the final project of the **Java Programming (OCP certification)** course at Tokio School. Two armies, Heroes and Beasts, fight duel by duel following racial rules and dice mechanics. It runs as a desktop app (JavaFX) or in the terminal.
 
@@ -210,7 +210,7 @@ lord-of-the-rings-battle/
 
 ## 📄 License
 
-The code is released under the [MIT License](LICENSE). The Middle-earth names belong to the Tolkien Estate and are used here only in a non-commercial study project.
+**All rights reserved.** The code is public so it can be read and evaluated (for example, by recruiters), but it may not be copied, modified, reused or submitted as someone else's work without my written permission. See [LICENSE](LICENSE).
 
 ## 👥 Credits
 
